@@ -63,3 +63,34 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 **Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
 
 **Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
+
+## Fase 3: ui-select y ui-table (2026-12-22)
+
+### Decisiones
+
+- **`<select>` nativo**: teclado y lectores de pantalla funcionan sin código propio.
+- **`model()` para `value`** y `output()` para `selectionChange`: el primero sincroniza el valor; el segundo entrega la opción completa solo cuando elige el usuario.
+- **Placeholder no seleccionable**: para quitar la selección, el padre asigna `null`. La demo necesitará un control para limpiar el filtro.
+- **Tabla genérica `Table<T>`**: no conoce el dominio y el compilador valida las claves de las columnas.
+- **`ColumnKey<T>` distributivo**: si las filas son una unión de tipos, admite las claves de cualquiera de ellos.
+- **Celdas solo de texto o número**: otros valores se muestran como "—" y el padre decide qué columnas usar.
+- **Prioridad de estados**: cargando, error, vacío y datos.
+- **La tabla reutiliza `ui-button`** para las acciones. La confirmación de borrado será responsabilidad del padre.
+
+### Retos y soluciones
+
+| Reto | Solución |
+|---|---|
+| En móvil las acciones de la tabla quedan fuera de la vista | La tabla se desplaza en horizontal; queda pendiente revisar el diseño |
+
+### Uso de IA (Claude Code)
+
+**Prompts utilizados**
+
+1. "Empezar Fase 3"
+
+**Qué hizo la IA:** escribió `ui-select`, `ui-table`, sus pruebas y la muestra en la demo; ejecutó las pruebas y revisó el resultado en el navegador, en escritorio y móvil.
+
+**Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
+
+**Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
