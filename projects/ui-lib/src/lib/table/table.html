@@ -1,0 +1,64 @@
+<div class="overflow-x-auto rounded-xl border border-slate-700 bg-slate-800">
+  <table class="w-full text-left text-sm text-slate-100" [attr.aria-busy]="loading()">
+    <thead class="bg-slate-900/60 text-xs uppercase tracking-wide text-lime-300">
+      <tr>
+        @for (column of columns(); track column.key) {
+          <th scope="col" class="px-4 py-3">{{ column.header }}</th>
+        }
+        <th scope="col" class="px-4 py-3 text-right">Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody class="divide-y divide-slate-700">
+      @if (loading()) {
+        @for (item of skeletonRows; track item) {
+          <tr class="skeleton-row">
+            @for (column of columns(); track column.key) {
+              <td class="px-4 py-4">
+                <div class="h-4 w-3/4 animate-pulse rounded bg-slate-700 motion-reduce:animate-none">
+                  <span class="sr-only">Cargando</span>
+                </div>
+              </td>
+            }
+            <td class="px-4 py-4">
+              <div class="ml-auto h-4 w-24 animate-pulse rounded bg-slate-700 motion-reduce:animate-none"></div>
+            </td>
+          </tr>
+        }
+      } @else if (errorMessage()) {
+        <tr>
+          <td [attr.colspan]="columns().length + 1" class="px-4 py-10 text-center">
+            <div role="alert" class="text-red-400">
+              <p class="text-3xl" aria-hidden="true">⚠</p>
+              <p class="mt-2 font-semibold">{{ errorMessage() }}</p>
+            </div>
+          </td>
+        </tr>
+      } @else {
+        @for (row of rows(); track row) {
+          <tr class="transition-colors hover:bg-white/5">
+            @for (column of columns(); track column.key) {
+              <td class="px-4 py-3">{{ cellText(row, column.key) }}</td>
+            }
+            <td class="px-4 py-3">
+              <div class="flex justify-end gap-2 whitespace-nowrap">
+                <ui-button label="Ver detalle" variant="secondary" size="sm" (clicked)="trigger('view', row)" />
+                <ui-button label="Eliminar" variant="danger" size="sm" (clicked)="trigger('delete', row)" />
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td [attr.colspan]="columns().length + 1" class="px-4 py-10 text-center text-slate-400">
+              <div
+                class="mx-auto h-12 w-12 rounded-full border-4 border-dashed border-lime-400/60"
+                aria-hidden="true"
+              ></div>
+              <p class="mt-3">{{ emptyMessage() }}</p>
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
