@@ -1,72 +1,64 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import {
-  Button,
-  ButtonSize,
-  ButtonVariant,
-  Card,
-  CardElevation,
-  Select,
-  SelectOption,
-  Table,
-  TableAction,
-  TableColumn,
-} from 'ui-lib';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { Button, Select, SelectOption, Table, TableAction, TableColumn } from 'ui-lib';
+import { ResourceItem, ResourceType } from './models/resources';
+import { ResourceStore } from './resource-store';
 
-/** Datos de ejemplo, temporales hasta conectar la API. */
-interface SampleRow {
-  name: string;
-  species: string;
-  status: string;
-}
+/** Opción del select de recurso, limitada a recursos que existen. */
+type ResourceOption = SelectOption & { value: ResourceType };
 
-type TableState = 'datos' | 'cargando' | 'vacía' | 'error';
+const RESOURCE_OPTIONS: ResourceOption[] = [
+  { label: 'Characters', value: 'character' },
+  { label: 'Episodes', value: 'episode' },
+  { label: 'Locations', value: 'location' },
+];
 
+const STATUS_OPTIONS: SelectOption[] = [
+  { label: 'Alive', value: 'alive' },
+  { label: 'Dead', value: 'dead' },
+  { label: 'Unknown', value: 'unknown' },
+];
+
+const COLUMNS: Record<ResourceType, TableColumn<ResourceItem>[]> = {
+  character: [
+    { key: 'name', header: 'Nombre' },
+    { key: 'status', header: 'Status' },
+    { key: 'species', header: 'Especie' },
+    { key: 'gender', header: 'Género' },
+  ],
+  episode: [
+    { key: 'name', header: 'Nombre' },
+    { key: 'episode', header: 'Código' },
+    { key: 'air_date', header: 'Emisión' },
+  ],
+  location: [
+    { key: 'name', header: 'Nombre' },
+    { key: 'type', header: 'Tipo' },
+    { key: 'dimension', header: 'Dimensión' },
+  ],
+};
+
+/** Explorador: conecta el servicio de estado con los componentes de la librería. */
 @Component({
   selector: 'app-root',
-  imports: [Button, Card, Select, Table],
+  imports: [Button, Select, Table],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  protected readonly variants: readonly ButtonVariant[] = ['primary', 'secondary', 'danger'];
-  protected readonly sizes: readonly ButtonSize[] = ['sm', 'md', 'lg'];
-  protected readonly elevations: readonly CardElevation[] = ['flat', 'raised', 'outlined'];
+  protected readonly store = inject(ResourceStore);
 
-  protected readonly loading = signal(false);
-  protected readonly clicks = signal(0);
-  protected readonly headerClicks = signal(0);
+  protected readonly resourceOptions = RESOURCE_OPTIONS;
+  protected readonly statusOptions = STATUS_OPTIONS;
+  protected readonly columns = computed(() => COLUMNS[this.store.resource()]);
 
-  protected readonly statusOptions: SelectOption[] = [
-    { label: 'Vivo', value: 'alive' },
-    { label: 'Muerto', value: 'dead' },
-    { label: 'Desconocido', value: 'unknown' },
-  ];
-  protected readonly status = signal<string | null>(null);
-  protected readonly lastSelection = signal<SelectOption | null>(null);
+  /** Última acción pedida por la tabla; el detalle y la confirmación llegan en la Fase 5. */
+  protected readonly lastAction = signal<TableAction<ResourceItem> | null>(null);
 
-  protected readonly columns: TableColumn<SampleRow>[] = [
-    { key: 'name', header: 'Nombre' },
-    { key: 'species', header: 'Especie' },
-    { key: 'status', header: 'Estado' },
-  ];
-  private readonly sampleRows: SampleRow[] = [
-    { name: 'Rick Sanchez', species: 'Human', status: 'Alive' },
-    { name: 'Birdperson', species: 'Bird-Person', status: 'Dead' },
-  ];
-  protected readonly tableStates: readonly TableState[] = ['datos', 'cargando', 'vacía', 'error'];
-  protected readonly tableState = signal<TableState>('datos');
-  protected readonly rows = computed(() => (this.tableState() === 'vacía' ? [] : this.sampleRows));
-  protected readonly lastAction = signal<TableAction<SampleRow> | null>(null);
-
-  protected toggleLoading(): void {
-    this.loading.update((value) => !value);
-  }
-
-  protected countClick(): void {
-    this.clicks.update((value) => value + 1);
-  }
-
-  protected countHeaderClick(): void {
-    this.headerClicks.update((value) => value + 1);
+  protected changeResource(option: SelectOption): void {
+    const match = RESOURCE_OPTIONS.find((item) => item.value === option.value);
+    if (match) {
+      this.lastAction.set(null);
+      this.store.selectResource(match.value);
+    }
   }
 }
