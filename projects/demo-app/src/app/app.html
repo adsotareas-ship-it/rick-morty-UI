@@ -1,4 +1,47 @@
-<main class="min-h-screen bg-slate-900 p-8 text-lime-300">
-  <h1 class="text-3xl font-bold">Explorer</h1>
-  <ui-ui-lib />
+<main class="min-h-screen space-y-8 bg-slate-900 p-4 text-slate-100 sm:p-8">
+  <h1 class="text-3xl font-bold text-lime-300">Explorer: prueba de componentes</h1>
+
+  <section class="space-y-4">
+    <h2 class="text-xl font-semibold">ui-button</h2>
+
+    <div class="flex flex-wrap items-center gap-3">
+      @for (variant of variants; track variant) {
+        <ui-button
+          [label]="variant"
+          [variant]="variant"
+          [loading]="loading()"
+          (clicked)="countClick()"
+        />
+      }
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      @for (size of sizes; track size) {
+        <ui-button [label]="size" [size]="size" (clicked)="countClick()" />
+      }
+      <ui-button label="disabled" [disabled]="true" (clicked)="countClick()" />
+    </div>
+
+    <ui-button label="Alternar loading" variant="secondary" size="sm" (clicked)="toggleLoading()" />
+    <p>Clicks recibidos: {{ clicks() }}</p>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="text-xl font-semibold">ui-card</h2>
+
+    <div class="grid gap-4 sm:grid-cols-3">
+      @for (elevation of elevations; track elevation) {
+        <ui-card
+          [title]="elevation"
+          subtitle="Haz clic en el encabezado"
+          [elevation]="elevation"
+          (headerClicked)="countHeaderClick()"
+        >
+          <p>Este párrafo llega por ng-content.</p>
+        </ui-card>
+      }
+    </div>
+
+    <p>Clicks en encabezados: {{ headerClicks() }}</p>
+  </section>
 </main>
