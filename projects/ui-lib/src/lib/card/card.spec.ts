@@ -1,0 +1,49 @@
+import { Component, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { Card } from './card';
+
+@Component({
+  imports: [Card],
+  template: `
+    <ui-card title="Rick" [subtitle]="subtitle()" (headerClicked)="clicks = clicks + 1">
+      <p>Contenido proyectado</p>
+    </ui-card>
+  `,
+})
+class Host {
+  readonly subtitle = signal<string | null>(null);
+  clicks = 0;
+}
+
+describe('Card', () => {
+  async function render() {
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    return { fixture, element: fixture.nativeElement as HTMLElement };
+  }
+
+  it('proyecta el contenido y emite headerClicked', async () => {
+    const { fixture, element } = await render();
+
+    element.querySelector('button')?.click();
+
+    expect(element.querySelector('p')?.textContent).toBe('Contenido proyectado');
+    expect(fixture.componentInstance.clicks).toBe(1);
+  });
+
+  it('no deja el atributo title en la etiqueta (evita el tooltip nativo)', async () => {
+    const { element } = await render();
+
+    expect(element.querySelector('ui-card')?.getAttribute('title')).toBeNull();
+  });
+
+  it('muestra el subtítulo solo cuando existe', async () => {
+    const { fixture, element } = await render();
+    expect(element.querySelectorAll('header span')).toHaveLength(1);
+
+    fixture.componentInstance.subtitle.set('Humano');
+    await fixture.whenStable();
+
+    expect(element.querySelectorAll('header span')).toHaveLength(2);
+  });
+});
