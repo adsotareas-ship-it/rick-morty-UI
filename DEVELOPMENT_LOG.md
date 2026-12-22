@@ -94,3 +94,35 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 **Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
 
 **Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
+
+## Fase 4: estado y API (2026-12-22)
+
+### Decisiones
+
+- **Un servicio con signals (`ResourceStore`)** guarda recurso, filtro, registros, carga y error. Los componentes no hacen peticiones.
+- **`httpResource`** (estable desde Angular 22): vuelve a pedir cuando cambia un signal, cancela la petición anterior y expone carga y error.
+- **Signals privados y lectura pública (`asReadonly`)**: el estado solo cambia mediante métodos del servicio.
+- **Filtro solo en personajes**: la API ignora `status` en episodios y lugares (comprobado), así que el select se deshabilita con una explicación.
+- **404 como lista vacía**: la API responde 404 cuando no hay resultados.
+- **Interfaces `Character`, `Episode` y `Location`** con todos los campos de la respuesta.
+- **Primera página de resultados** (20 registros); no hay paginación.
+- **Botón «Quitar filtro»**: el placeholder del select no se puede volver a elegir.
+
+### Retos y soluciones
+
+| Reto | Solución |
+|---|---|
+| El enunciado pide filtrar por status «dentro del recurso activo», pero solo los personajes lo tienen | Se deshabilita el filtro en los otros recursos y se documenta |
+| Una respuesta antigua podía pisar a una nueva al cambiar rápido | `httpResource` cancela la petición anterior; hay una prueba que lo cubre |
+
+### Uso de IA (Claude Code)
+
+**Prompts utilizados**
+
+1. "Empezar Fase 4"
+
+**Qué hizo la IA:** consultó la API, escribió las interfaces, el servicio, la pantalla y sus pruebas, y comprobó el flujo en el navegador con la API real y simulando un fallo de red.
+
+**Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
+
+**Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
