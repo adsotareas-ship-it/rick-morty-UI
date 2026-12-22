@@ -30,6 +30,8 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
   selector: 'ui-button',
   templateUrl: './button.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Sin esto la etiqueta es inline e ignora los márgenes verticales de quien la usa.
+  host: { class: 'inline-block' },
 })
 export class Button {
   /** Texto visible del botón. */
