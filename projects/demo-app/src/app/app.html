@@ -44,4 +44,52 @@
 
     <p>Clicks en encabezados: {{ headerClicks() }}</p>
   </section>
+
+  <section class="space-y-4">
+    <h2 class="text-xl font-semibold">ui-select</h2>
+
+    <ui-select
+      class="max-w-xs"
+      label="Status"
+      placeholder="Todos"
+      [options]="statusOptions"
+      [(value)]="status"
+      (selectionChange)="lastSelection.set($event)"
+    />
+    <p>Valor en la demo: {{ status() ?? 'ninguno' }}</p>
+    <p>Última opción emitida: {{ lastSelection()?.label ?? 'ninguna' }}</p>
+    <ui-button label="Reiniciar" variant="secondary" size="sm" (clicked)="status.set(null)" />
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="text-xl font-semibold">ui-table</h2>
+
+    <div class="flex flex-wrap gap-2">
+      @for (state of tableStates; track state) {
+        <ui-button
+          [label]="state"
+          [variant]="tableState() === state ? 'primary' : 'secondary'"
+          size="sm"
+          (clicked)="tableState.set(state)"
+        />
+      }
+    </div>
+
+    <ui-table
+      [columns]="columns"
+      [rows]="rows()"
+      [loading]="tableState() === 'cargando'"
+      [errorMessage]="tableState() === 'error' ? 'No se pudieron cargar los datos.' : null"
+      emptyMessage="No hay resultados en este portal."
+      (actionTriggered)="lastAction.set($event)"
+    />
+    <p>
+      Última acción:
+      @if (lastAction(); as event) {
+        {{ event.action }} sobre {{ event.row.name }}
+      } @else {
+        ninguna
+      }
+    </p>
+  </section>
 </main>
