@@ -29,3 +29,37 @@
 **Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
 
 **Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
+
+## Fase 2: ui-button y ui-card (2026-12-22)
+
+### Decisiones
+
+- **`input.required()`** en `label` y `title`: si faltan, el error aparece al compilar y no en pantalla.
+- **Clases de Tailwind completas en un `Record`**: Tailwind no detecta clases armadas por partes, y el tipo obliga a definir todas las variantes.
+- **Paleta estándar de Tailwind en la librería**: no depende de colores personalizados de la app que la use. Los estilos están pensados para fondos oscuros.
+- **`<button>` nativo** en el botón y en el encabezado de la tarjeta: funcionan con teclado sin código extra.
+- **Doble bloqueo del click**: atributo `disabled` y comprobación antes de emitir `clicked`.
+- **`OnPush` explícito**: en Angular 22 es el valor por defecto, pero el enunciado pide declararlo.
+- **Estados no aplicables**: la tarjeta no tiene estado deshabilitado, de carga ni de error porque su API no los define.
+
+### Retos y soluciones
+
+| Reto | Solución |
+|---|---|
+| `<ui-card title="...">` mostraba el tooltip nativo del navegador | `host: { '[attr.title]': 'null' }` y una prueba que lo cubre |
+| `<ui-button>` ignoraba los márgenes verticales por ser inline | `host: { class: 'inline-block' }` |
+| `Cannot find module 'ui-lib'` al compilar con el servidor encendido | La compilación borra `dist/` un momento; basta con recargar la página |
+
+### Uso de IA (Claude Code)
+
+**Prompts utilizados**
+
+1. "Empezar Fase 2"
+
+Además pedí a la IA una guía de estudio personal en Word, que no se incluye en el repositorio.
+
+**Qué hizo la IA:** escribió `ui-button`, `ui-card`, sus pruebas y la muestra en la demo; ejecutó las pruebas y revisó el resultado en el navegador.
+
+**Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
+
+**Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
