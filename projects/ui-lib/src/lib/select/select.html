@@ -1,0 +1,26 @@
+<label [for]="id" class="mb-1 block text-sm font-semibold text-slate-300">{{ label() }}</label>
+
+<div class="relative">
+  <select
+    #select
+    [id]="id"
+    class="w-full rounded-lg border border-slate-600 bg-slate-800 py-2 pl-3 pr-16 text-slate-100 transition-colors enabled:hover:border-lime-400 focus:outline-none focus-visible:border-lime-300 focus-visible:ring-2 focus-visible:ring-lime-300 disabled:cursor-not-allowed disabled:opacity-50"
+    [disabled]="isBlocked()"
+    [attr.aria-busy]="loading()"
+    (change)="handleChange(select.value)"
+  >
+    <option value="" disabled [selected]="value() === null">{{ placeholder() }}</option>
+    @for (option of options(); track option.value) {
+      <option [value]="option.value" [selected]="option.value === value()">
+        {{ option.label }}
+      </option>
+    }
+  </select>
+
+  @if (loading()) {
+    <span
+      class="pointer-events-none absolute right-9 top-1/2 -mt-2 h-4 w-4 animate-spin rounded-full border-2 border-lime-300 border-t-transparent motion-reduce:animate-none"
+      aria-hidden="true"
+    ></span>
+  }
+</div>
