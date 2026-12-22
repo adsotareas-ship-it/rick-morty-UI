@@ -46,7 +46,7 @@
 
 | Reto | Solución |
 |---|---|
-| `<ui-card title="...">` mostraba el tooltip nativo del navegador | `host: { '[attr.title]': 'null' }` y una prueba que lo cubre |
+| `<ui-card title="...">` dejaba el atributo en la etiqueta y activaba el tooltip nativo | `host: { '[attr.title]': 'null' }` y una prueba que lo cubre |
 | `<ui-button>` ignoraba los márgenes verticales por ser inline | `host: { class: 'inline-block' }` |
 | `Cannot find module 'ui-lib'` al compilar con el servidor encendido | La compilación borra `dist/` un momento; basta con recargar la página |
 
