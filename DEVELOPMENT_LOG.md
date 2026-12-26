@@ -26,7 +26,7 @@
 
 **Qué hizo la IA:** ejecutó los comandos de la CLI, ajustó `tsconfig.json`, configuró Tailwind, creó los scripts de npm y una prueba de conexión entre la demo y la librería. Compiló, ejecutó la prueba unitaria y revisó la página en el navegador.
 
-**Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
+**Qué se aceptó y por qué:** separar la librería y la demo en dos carpetas, porque da mejor organización del código y mejor escalabilidad.
 
 **Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
 
@@ -60,7 +60,7 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 
 **Qué hizo la IA:** escribió `ui-button`, `ui-card`, sus pruebas y la muestra en la demo; ejecutó las pruebas y revisó el resultado en el navegador.
 
-**Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
+**Qué se aceptó y por qué:** que el botón no avise cuando está bloqueado o cargando, porque es útil para que no haya peticiones dobles.
 
 **Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
 
@@ -158,7 +158,7 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 
 **Qué hizo la IA:** propuso la paleta y las fuentes, dibujó el portal, escribió la ventana, el detalle, la confirmación y las pruebas, y comprobó el flujo en escritorio y móvil.
 
-**Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
+**Qué se aceptó y por qué:** pedir confirmación antes de eliminar, porque siempre es bueno que el usuario esté seguro de lo que va a eliminar.
 
 **Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
 
