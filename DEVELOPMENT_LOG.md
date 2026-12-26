@@ -28,7 +28,7 @@
 
 **Qué se aceptó y por qué:** separar la librería y la demo en dos carpetas, porque da mejor organización del código y mejor escalabilidad.
 
-**Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
+**Qué se rechazó o modificó:** la opción `--style tailwind` instalaba la versión 4, que el enunciado prohíbe; se instaló la 3 a mano. Lo detectó la IA.
 
 ## Fase 2: ui-button y ui-card (2026-12-22)
 
@@ -62,7 +62,7 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 
 **Qué se aceptó y por qué:** que el botón no avise cuando está bloqueado o cargando, porque es útil para que no haya peticiones dobles.
 
-**Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
+**Qué se rechazó o modificó:** la tarjeta dejaba un tooltip nativo y el botón ignoraba los márgenes; la IA corrigió su primera versión al probarla. Yo pedí que quedara registrado en qué archivos estaban los errores y cómo explicarlos.
 
 ## Fase 3: ui-select y ui-table (2026-12-22)
 
@@ -93,7 +93,7 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 
 **Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
 
-**Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
+**Qué se rechazó o modificó:** la primera tabla obligaba a desplazarse de lado en el celular; en la Fase 5 se cambió por fichas. Lo detectó la IA al probar.
 
 ## Fase 4: estado y API (2026-12-22)
 
@@ -125,7 +125,7 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 
 **Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
 
-**Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
+**Qué se rechazó o modificó:** el filtro por status se limitó a los personajes, porque la API lo ignora en episodios y lugares. Lo comprobó la IA.
 
 ## Fase 5: detalle, eliminar y diseño (2026-12-25)
 
@@ -160,7 +160,7 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 
 **Qué se aceptó y por qué:** pedir confirmación antes de eliminar, porque siempre es bueno que el usuario esté seguro de lo que va a eliminar.
 
-**Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
+**Qué se rechazó o modificó:** los colores iniciales, casi negro con verde, se reemplazaron por una paleta basada en la serie. Lo propuso la IA.
 
 ## Fase 6: documentación y entrega (2026-12-25)
 
@@ -188,4 +188,4 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 
 **Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
 
-**Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
+**Qué se rechazó o modificó:** los colores estaban fuera de la librería y se movieron dentro. Lo detectó la IA al revisar el enunciado.
