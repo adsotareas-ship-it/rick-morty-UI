@@ -1,0 +1,53 @@
+<div
+  class="absolute inset-0 bg-gradient-to-br from-transparent from-20% via-nebula/40 to-transparent to-80%"
+></div>
+
+<!-- Luz que sigue al mouse. -->
+<div
+  class="absolute left-1/2 top-1/2 -ml-72 -mt-72 h-[36rem] w-[36rem] bg-[radial-gradient(closest-side,theme(colors.nebula/45%),transparent)] transition-transform duration-500 ease-out motion-reduce:!transform-none"
+  [style.transform]="'translate(' + pointer().x * 100 + 'vw, ' + pointer().y * 100 + 'vh)'"
+></div>
+
+<!--
+  En móvil la capa es más ancha que la pantalla, para que las estrellas no se amontonen sobre
+  el texto.
+-->
+@for (layer of layers; track layer) {
+  <div
+    class="absolute -inset-16 max-sm:left-1/2 max-sm:-ml-[40rem] max-sm:w-[80rem] transition-transform duration-700 ease-out motion-reduce:!transform-none"
+    [style.transform]="drift(layer.shift)"
+  >
+    @for (star of layer.stars; track star) {
+      <span
+        class="absolute rounded-full"
+        [class]="layer.look"
+        [style.left.%]="star.x"
+        [style.top.%]="star.y"
+      ></span>
+    }
+  </div>
+}
+
+<!-- Meteoritos: una cola que se desvanece y la roca en la punta. -->
+@for (meteor of meteors; track meteor) {
+  <span
+    class="absolute h-1 w-40 origin-left rounded-full bg-gradient-to-r from-transparent via-morty/40 to-morty motion-safe:animate-meteor-fall motion-reduce:hidden"
+    [class]="meteor.place"
+    [style.animation-duration.s]="meteor.every"
+    [style.animation-delay.s]="meteor.delay"
+  >
+    <span
+      class="absolute -right-1.5 -top-1 h-3 w-3 rounded-full bg-coat ring-4 ring-morty/40"
+    ></span>
+  </span>
+}
+
+@for (ufo of ufos; track ufo) {
+  <div
+    class="absolute hidden [translate:-50%] transition-transform duration-1000 ease-out motion-reduce:!transform-none lg:block"
+    [class]="ufo.place"
+    [style.transform]="drift(ufo.shift)"
+  >
+    <app-ufo [class]="ufo.motion" [style.animation-delay.s]="ufo.delay" [beam]="ufo.beam" />
+  </div>
+}

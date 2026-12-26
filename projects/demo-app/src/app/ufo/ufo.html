@@ -1,0 +1,7 @@
+<!-- Hereda la espera de la nave, para que las luces de todas no cambien a la vez. -->
+<div
+  class="aspect-[320/293] bg-[length:2400%_200%] motion-safe:animate-ufo-lights"
+  style="background-image: url(ufo.avif); animation-delay: inherit"
+  [style.background-position-y]="beam() ? '0%' : '100%'"
+  aria-hidden="true"
+></div>
