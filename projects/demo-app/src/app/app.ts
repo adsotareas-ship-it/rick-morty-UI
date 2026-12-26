@@ -1,10 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Button, Select, SelectOption, Table, TableAction, TableColumn } from 'ui-lib';
+import { Aliens } from './aliens/aliens';
+import { Galaxy } from './galaxy/galaxy';
+import { Intro } from './intro/intro';
 import { Modal } from './modal/modal';
 import { ResourceItem, ResourceType } from './models/resources';
-import { Portal } from './portal/portal';
 import { ResourceDetail } from './resource-detail/resource-detail';
 import { ResourceStore } from './resource-store';
+import { Ufo } from './ufo/ufo';
 
 /** Opción del select de recurso, limitada a recursos que existen. */
 type ResourceOption = SelectOption & { value: ResourceType };
@@ -43,7 +46,7 @@ const COLUMNS: Record<ResourceType, TableColumn<ResourceItem>[]> = {
 /** Explorador: conecta el servicio de estado con los componentes de la librería. */
 @Component({
   selector: 'app-root',
-  imports: [Button, Modal, Portal, ResourceDetail, Select, Table],
+  imports: [Aliens, Button, Galaxy, Intro, Modal, ResourceDetail, Select, Table, Ufo],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -53,6 +56,9 @@ export class App {
   protected readonly resourceOptions = RESOURCE_OPTIONS;
   protected readonly statusOptions = STATUS_OPTIONS;
   protected readonly columns = computed(() => COLUMNS[this.store.resource()]);
+
+  /** `true` mientras se ve la entrada en 3D. */
+  protected readonly showIntro = signal(true);
 
   /** Acción en curso; mientras no sea `null` hay una ventana abierta. */
   protected readonly activeAction = signal<TableAction<ResourceItem> | null>(null);

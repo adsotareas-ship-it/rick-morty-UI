@@ -1,66 +1,80 @@
+@if (showIntro()) {
+  <app-intro
+    animate.leave="pointer-events-none animate-intro-exit"
+    (finished)="showIntro.set(false)"
+  />
+}
+
+<app-galaxy />
+
 <main
   class="relative mx-auto min-h-screen max-w-5xl overflow-hidden px-4 pb-12 pt-8 sm:px-8 sm:pt-14"
 >
-  <!-- Gira mientras hay una petición. -->
-  <app-portal
-    class="pointer-events-none absolute -right-16 -top-10 w-56 sm:right-0 sm:top-0 sm:w-80"
-    [spinning]="store.loading()"
-  />
-
-  <div class="relative space-y-6">
-    <header class="pr-32 sm:pr-80">
+  <div class="space-y-6 pb-6 lg:relative">
+    <header class="relative pr-36 sm:pr-64 lg:static lg:pr-96">
       <h1 class="font-display text-5xl leading-none sm:text-7xl">Rick and Morty Explorer</h1>
-      <p class="mt-3 max-w-prose text-rick">
+      <p class="text-halo mt-3 max-w-prose text-rick">
         Personajes, episodios y lugares de la serie. Elige un recurso y abre el detalle.
       </p>
+
+      <!-- Se asoman al terminar la entrada: detrás de la tabla o, sin espacio, detrás del select. -->
+      <app-aliens
+        class="pointer-events-none absolute -bottom-[54px] right-0 z-[1] h-[120px] w-36 sm:-bottom-[58px] sm:h-[200px] sm:w-60 lg:-bottom-[15px] lg:h-[310px] lg:w-[372px]"
+        [class]="showIntro() ? 'motion-safe:invisible' : 'motion-safe:animate-aliens-rise'"
+        [watching]="store.loading()"
+      />
     </header>
 
-    <section class="grid items-start gap-4 sm:max-w-xl sm:grid-cols-2" aria-label="Filtros">
-      <ui-select
-        label="Recurso"
-        [options]="resourceOptions"
-        [value]="store.resource()"
-        (selectionChange)="changeResource($event)"
-      />
-
-      <div>
-        <ui-select
-          label="Status"
-          placeholder="Todos"
-          [options]="statusOptions"
-          [value]="store.status()"
-          [disabled]="!store.supportsStatus()"
-          (selectionChange)="store.setStatus($event.value)"
-        />
-        @if (!store.supportsStatus()) {
-          <p class="mt-1 text-sm text-rick">La API solo permite filtrar personajes.</p>
-        } @else if (store.status()) {
-          <ui-button
-            class="mt-2"
-            label="Quitar filtro"
-            variant="secondary"
-            size="sm"
-            (clicked)="store.setStatus(null)"
-          />
-        }
-      </div>
-    </section>
-
     <div>
-      <p class="pb-3 text-portal-light empty:pb-0" role="status">{{ notice() }}</p>
-      <ui-table
-        [columns]="columns()"
-        [rows]="store.rows()"
-        [loading]="store.loading()"
-        [errorMessage]="store.error()"
-        emptyMessage="No queda nada en esta dimensión. Cambia el filtro o elige otro recurso."
-        (actionTriggered)="activeAction.set($event)"
-      >
-        <app-portal tableEmpty class="mx-auto w-28 opacity-60 grayscale" />
-        <ui-button tableError label="Reintentar" (clicked)="store.reload()" />
-      </ui-table>
+      <section class="grid items-start gap-4 sm:grid-cols-2 lg:max-w-xl" aria-label="Filtros">
+        <ui-select
+          label="Recurso"
+          [options]="resourceOptions"
+          [value]="store.resource()"
+          (selectionChange)="changeResource($event)"
+        />
+
+        <div>
+          <ui-select
+            label="Status"
+            placeholder="Todos"
+            [options]="statusOptions"
+            [value]="store.status()"
+            [disabled]="!store.supportsStatus()"
+            (selectionChange)="store.setStatus($event.value)"
+          />
+          @if (!store.supportsStatus()) {
+            <p class="text-halo mt-1 text-sm text-rick">La API solo permite filtrar personajes.</p>
+          } @else if (store.status()) {
+            <ui-button
+              class="mt-2"
+              label="Quitar filtro"
+              variant="secondary"
+              size="sm"
+              (clicked)="store.setStatus(null)"
+            />
+          }
+        </div>
+      </section>
+      <p
+        class="text-halo pt-3 text-portal-light empty:pt-0"
+        role="status"
+        [textContent]="notice()"
+      ></p>
     </div>
   </div>
+
+  <ui-table
+    [columns]="columns()"
+    [rows]="store.rows()"
+    [loading]="store.loading()"
+    [errorMessage]="store.error()"
+    emptyMessage="No queda nada en esta dimensión. Cambia el filtro o elige otro recurso."
+    (actionTriggered)="activeAction.set($event)"
+  >
+    <app-ufo tableEmpty class="mx-auto w-44" [beam]="true" />
+    <ui-button tableError label="Reintentar" (clicked)="store.reload()" />
+  </ui-table>
 </main>
 
 @if (activeAction(); as event) {

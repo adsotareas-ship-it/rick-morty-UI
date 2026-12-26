@@ -7,7 +7,8 @@
 
 @layer base {
   html {
-    /* Reserva el sitio de la barra para que la página no salte cuando cambia la altura. */
+    /* La barra siempre está, y su sitio se reserva con una ventana abierta: la página no salta. */
+    overflow-y: scroll;
     scrollbar-gutter: stable;
     @apply bg-space;
   }
@@ -19,5 +20,15 @@
 
   body {
     @apply font-body text-coat;
+  }
+}
+
+@layer components {
+  /* Borra las estrellas pegadas a las letras, que podrían parecer tildes. */
+  .text-halo {
+    text-shadow:
+      0 0 3px theme(colors.space.DEFAULT),
+      0 0 3px theme(colors.space.DEFAULT),
+      0 0 6px theme(colors.space.DEFAULT);
   }
 }
