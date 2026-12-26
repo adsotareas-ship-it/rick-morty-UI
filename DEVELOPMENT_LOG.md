@@ -91,7 +91,7 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 
 **Qué hizo la IA:** escribió `ui-select`, `ui-table`, sus pruebas y la muestra en la demo; ejecutó las pruebas y revisó el resultado en el navegador, en escritorio y móvil.
 
-**Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
+**Qué se aceptó y por qué:** usar la misma tabla para los tres recursos, porque da mayor visibilidad y orden a los datos.
 
 **Qué se rechazó o modificó:** la primera tabla obligaba a desplazarse de lado en el celular; en la Fase 5 se cambió por fichas. Lo detectó la IA al probar.
 
@@ -123,7 +123,7 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 
 **Qué hizo la IA:** consultó la API, escribió las interfaces, el servicio, la pantalla y sus pruebas, y comprobó el flujo en el navegador con la API real y simulando un fallo de red.
 
-**Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
+**Qué se aceptó y por qué:** que los datos los pida el servicio y no la pantalla, porque es el que se conecta con la API.
 
 **Qué se rechazó o modificó:** el filtro por status se limitó a los personajes, porque la API lo ignora en episodios y lugares. Lo comprobó la IA.
 
@@ -186,6 +186,6 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 
 **Qué hizo la IA:** revisó el proyecto contra el enunciado, movió el tema a la librería, escribió el README y comprobó la instalación en una copia limpia. También preparó un guion para el video, que no se incluye en el repositorio.
 
-**Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
+**Qué se aceptó y por qué:** probar el proyecto en una copia limpia, porque si falta un archivo que solo está en mi computador, a otra persona no le funcionaría.
 
 **Qué se rechazó o modificó:** los colores estaban fuera de la librería y se movieron dentro. Lo detectó la IA al revisar el enunciado.
