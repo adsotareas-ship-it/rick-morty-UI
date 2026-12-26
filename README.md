@@ -46,7 +46,10 @@ projects/
         ├── models/resources.ts  interfaces Character, Episode y Location
         ├── modal/               ventana con ui-card
         ├── resource-detail/     campos de cada tipo de registro
-        └── portal/              ilustración animada
+        ├── intro/               entrada en 3D al abrir la página
+        ├── aliens/              extraterrestres del encabezado, que siguen el mouse
+        ├── galaxy/              fondo de estrellas y ovnis que sigue al mouse
+        └── ufo/                 ovni animado
 ```
 
 Los datos van en una sola dirección:
@@ -177,8 +180,12 @@ El preset define los colores y los nombres de las fuentes, pero no las descarga.
 - **La tabla muestra la primera página**, 20 registros. No hay paginación.
 - **Eliminar pide confirmación y solo afecta a la lista.** La API es de solo lectura: el registro vuelve al recargar la página.
 - **La ventana usa `<dialog>` nativo**, que ya resuelve la tecla Escape, el foco y el bloqueo del fondo.
+- **Solo la tabla tiene estado de error**, con `errorMessage`. El enunciado no define uno para el botón, la tarjeta ni el select.
 - **La tabla es genérica.** Valida las columnas al compilar y solo avisa qué acción se pidió; quien la usa decide qué hacer.
 - **En móvil cada fila es una ficha**, para que los datos y las acciones se vean sin desplazarse de lado.
-- **La paleta sale de la serie**: índigo del espacio, verde portal, celeste del pelo de Rick, amarillo de la camiseta de Morty y blanco de bata. El portal es un dibujo propio y gira solo mientras hay una petición.
+- **La paleta sale de la serie**: índigo del espacio, verde portal, celeste del pelo de Rick, amarillo de la camiseta de Morty y blanco de bata. Los dibujos de la página son diseños propios; las únicas imágenes de la serie son los retratos que entrega la API en el detalle.
+- **Dos extraterrestres se asoman por detrás de la tabla.** Siguen el mouse con la mirada, parpadean y miran la tabla mientras hay una petición. Son una sola imagen (`public/aliens.avif`, unos 450 KB) con 39 cuadros, y el componente elige cuál se ve. Se dibujaron aparte, con un programa hecho para eso, porque dibujarlos en vivo habría congelado la página.
+- **El fondo es una galaxia que sigue al mouse.** Las estrellas cercanas se mueven más que las lejanas, para dar profundidad. En pantallas anchas hay cinco ovnis, y uno cruza por detrás de la tabla. También son una imagen con cuadros (`public/ufo.avif`, unos 240 KB), que pasa una animación de CSS. De vez en cuando cae un meteorito. Vive en la demo y no en la librería, y se queda quieta si el usuario pidió reducir el movimiento.
+- **La página abre con un planeta en 3D.** Unos puntos de luz se juntan y forman un planeta con relieve, océanos, nubes y anillo, pintado con WebGL y sin imágenes ni librerías externas. Si el computador va lento, baja la calidad del dibujo. Gira con el mouse, y estalla con un clic, con una tecla o solo a los pocos segundos. Sin WebGL se ven solo los puntos. Los datos se piden mientras tanto.
 
 El proceso completo, los retos y el uso de IA están en [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).

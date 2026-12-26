@@ -189,3 +189,60 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 **Qué se aceptó y por qué:** probar el proyecto en una copia limpia, porque si falta un archivo que solo está en mi computador, a otra persona no le funcionaría.
 
 **Qué se rechazó o modificó:** los colores estaban fuera de la librería y se movieron dentro. Lo detectó la IA al revisar el enunciado.
+
+## Ajuste final: galaxia y extraterrestres (2026-12-26)
+
+### Decisiones
+
+- **El fondo es un componente de la demo** (`app-galaxy`): es decoración de esta página, no una pieza reutilizable de la librería.
+- **Un solo signal guarda la posición del mouse**, y las tres capas de estrellas y la luz se mueven a partir de él.
+- **Las estrellas solo se mueven cuando el usuario mueve el mouse.** Los ovnis y los meteoritos se mueven por su cuenta.
+- **En el encabezado hay dos extraterrestres (`app-aliens`)** de diseño propio, que se asoman por detrás de la tabla y siguen el mouse. Reemplazan al portal verde, que se parecía demasiado al de la serie.
+- **Funcionan como un folioscopio**: una imagen tiene 39 cuadros (13 direcciones por 3 estados) y un `computed` elige cuál se ve. El componente no dibuja nada.
+- **Miran la tabla con los ojos encendidos mientras hay una petición**, para que la animación informe.
+- **Suben con una animación de CSS** que ocurre una vez, al terminar la entrada, y no retrasa la carga de los datos.
+- **Los ovnis son un solo componente (`app-ufo`) usado cinco veces**, con distinto tamaño, lugar y movimiento. Se ocultan por debajo de 1024 px, donde no hay espacio a los lados.
+- **Los ovnis también son una imagen con cuadros**: 24 por fila, para que las luces corran por el borde. Aquí no hace falta TypeScript, porque no responden al mouse: una animación de CSS pasa los cuadros.
+- **Los meteoritos caen de vez en cuando**: la animación solo se ve en el 8 % de su tiempo, y cada uno tiene un ritmo distinto.
+- **La página abre con un planeta en 3D (`app-intro`)**: unos puntos de luz lo forman, gira con el mouse y estalla con un clic, con una tecla o solo a los 4,8 segundos. Los datos se piden mientras tanto.
+- **No se instaló una librería 3D para un solo planeta.** Los puntos están en `intro/planet.ts` y se dibujan en un `canvas`. La superficie está en `intro/planet-surface.ts` y la pinta la tarjeta gráfica con WebGL. Sin WebGL se ven solo los puntos.
+- **El planeta se calcula con fórmulas y no con fotos**, para no agregar peso a la página.
+- **Todo respeta la preferencia de reducir movimiento.**
+
+### Retos y soluciones
+
+| Reto | Solución |
+|---|---|
+| El fondo podía tapar los botones | `pointer-events-none`: los clics lo atraviesan |
+| En el celular las estrellas se juntaban y parecían tildes sobre el texto | La capa de estrellas es más ancha que la pantalla, y el texto lleva un halo del color del fondo |
+| La tabla mostraba por un instante su propia barra de desplazamiento cuando aparecían las filas | `overflow-y-hidden` en el contenedor de `ui-table`; se midió antes (15 px) y después (0 px) |
+| El planeta realista podía ir lento en un computador sencillo | Si un cuadro tarda más de 40 ms, se dibuja con menos píxeles; se probó simulando un computador lento |
+| Dibujar los extraterrestres en vivo con la tarjeta gráfica tardaba más de 20 segundos en prepararse y congelaba la página | Se dibujaron una sola vez, aparte, y los cuadros se guardaron en una imagen de unos 450 KB |
+| Los ovnis y los meteoritos se movían todos al mismo tiempo: la clase de la animación anulaba la de la espera | La espera se pone como estilo de cada elemento (`[style.animation-delay.s]`) |
+| Las luces de los cinco ovnis cambiaban a la vez | El dibujo hereda la espera de su nave (`animation-delay: inherit`) |
+
+### Uso de IA (Claude Code)
+
+**Prompts utilizados**
+
+Con la ortografía corregida:
+
+1. "Impleméntale algo así como de galaxia, algo interactivo"
+2. "¿Esto se puede mejorar?", con una captura del portal
+3. "Quisiera que al inicio hiciera como si se estuviera abriendo un portal"
+4. "Me gustaría que el fondo tuviera algunos ovnis"
+5. "Implementa dos ovnis más"
+6. "Una animación de que a veces aparezcan como meteoritos cayendo"
+7. "Una animación de carga en 3D, llamativa e interactiva, con el abuelo y el nieto"
+8. "Reemplaza al abuelo y el nieto por otra cosa llamativa e interactiva"
+9. "Me gusta, pero quisiera que se viera más realista"
+10. "¿Eso es lo más realista que lo puedes hacer?" y "Hazlo", para agregar relieve y nubes con sombra
+11. "Quiero que hagas uno parecido al que estaba antes y de color verde", para reemplazar el portal del encabezado
+12. "Quiero reemplazar esto por personajes aliens, algo extraterrestre, lo más realista que se pueda", con una captura del planeta esmeralda
+13. "Mejórale el diseño y el realismo a los ovnis", con una captura de los ovnis
+
+**Qué hizo la IA:** escribió la galaxia y su prueba, hizo el planeta de la entrada, dibujó los ovnis, los meteoritos y los extraterrestres, y lo comprobó en escritorio y móvil.
+
+**Qué se aceptó y por qué:** el fondo de galaxia, porque quería que la página tuviera algo interactivo, la entrada en 3D, los ovnis y los meteoritos.
+
+**Qué se rechazó o modificó:** pedí la entrada con los personajes de la serie, y la IA propuso dos personajes propios por los derechos de autor. Los rechacé, y también rechacé una versión con las piezas de la librería. Quedó el planeta, y pedí que fuera más realista porque el primero era solo de puntos. La IA recomendaba dejar el fondo liso y yo pedí cambiarlo. También pedí mejorar el portal, que ya estaba hecho. Quise conservar el portal verde, y la IA no lo mantuvo por los derechos de autor. Rechacé un sistema de órbitas y un portal de cristal. Después hubo un planeta esmeralda, y pedí cambiarlo por extraterrestres realistas. Los primeros ovnis eran dibujos planos, y pedí que fueran realistas. La IA corrigió dos versiones suyas al probarlas: una galaxia muy tenue y una apertura demasiado rápida.
