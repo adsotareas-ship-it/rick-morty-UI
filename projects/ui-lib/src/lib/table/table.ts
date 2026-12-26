@@ -18,7 +18,12 @@ export interface TableAction<T> {
   row: T;
 }
 
-/** Tabla genérica: pinta columnas y emite acciones, sin conocer el dominio de los datos. */
+/**
+ * Tabla genérica: pinta columnas y emite acciones, sin conocer el dominio de los datos.
+ *
+ * Admite contenido propio: `tableEmpty` (ilustración sin resultados) y `tableError`
+ * (por ejemplo, un botón para reintentar). En móvil cada fila se muestra como una ficha.
+ */
 @Component({
   selector: 'ui-table',
   imports: [Button],

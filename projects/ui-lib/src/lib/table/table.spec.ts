@@ -17,7 +17,10 @@ interface Fruit {
       [errorMessage]="error()"
       emptyMessage="Sin frutas"
       (actionTriggered)="actions.push($event)"
-    />
+    >
+      <span tableEmpty>dibujo</span>
+      <button tableError type="button">Reintentar</button>
+    </ui-table>
   `,
 })
 class Host {
@@ -76,6 +79,8 @@ describe('Table', () => {
 
     expect(element.querySelector('[role="alert"]')?.textContent).toContain('No se pudo conectar');
     expect(element.textContent).not.toContain('Mango');
+    expect(element.textContent).toContain('Reintentar');
+    expect(element.textContent).not.toContain('dibujo');
   });
 
   it('muestra el mensaje vacío cuando no hay filas', async () => {
@@ -85,5 +90,7 @@ describe('Table', () => {
     await fixture.whenStable();
 
     expect(element.textContent).toContain('Sin frutas');
+    expect(element.textContent).toContain('dibujo');
+    expect(element.textContent).not.toContain('Reintentar');
   });
 });

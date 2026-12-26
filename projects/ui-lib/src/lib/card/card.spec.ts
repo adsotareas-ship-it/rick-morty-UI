@@ -5,13 +5,19 @@ import { Card } from './card';
 @Component({
   imports: [Card],
   template: `
-    <ui-card title="Rick" [subtitle]="subtitle()" (headerClicked)="clicks = clicks + 1">
+    <ui-card
+      title="Rick"
+      [subtitle]="subtitle()"
+      [interactive]="interactive()"
+      (headerClicked)="clicks = clicks + 1"
+    >
       <p>Contenido proyectado</p>
     </ui-card>
   `,
 })
 class Host {
   readonly subtitle = signal<string | null>(null);
+  readonly interactive = signal(true);
   clicks = 0;
 }
 
@@ -45,5 +51,15 @@ describe('Card', () => {
     await fixture.whenStable();
 
     expect(element.querySelectorAll('header span')).toHaveLength(2);
+  });
+
+  it('sin interactive el encabezado es texto, no un botón', async () => {
+    const { fixture, element } = await render();
+
+    fixture.componentInstance.interactive.set(false);
+    await fixture.whenStable();
+
+    expect(element.querySelector('header button')).toBeNull();
+    expect(element.querySelector('header')?.textContent).toContain('Rick');
   });
 });

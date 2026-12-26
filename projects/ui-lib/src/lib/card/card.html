@@ -1,18 +1,28 @@
 <article [class]="classes()">
-  <header class="border-b border-slate-700">
-    <button
-      type="button"
-      class="w-full px-5 py-4 text-left transition-colors hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-lime-300"
-      (click)="headerClicked.emit()"
-    >
-      <span class="block text-lg font-bold">{{ title() }}</span>
-      @if (subtitle()) {
-        <span class="block text-sm text-slate-400">{{ subtitle() }}</span>
-      }
-    </button>
+  <header class="border-b-2 border-coat-dark">
+    @if (interactive()) {
+      <button
+        type="button"
+        class="w-full px-5 py-4 text-left transition-colors hover:bg-rick-light focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-space"
+        (click)="headerClicked.emit()"
+      >
+        <ng-container [ngTemplateOutlet]="heading" />
+      </button>
+    } @else {
+      <div class="px-5 py-4">
+        <ng-container [ngTemplateOutlet]="heading" />
+      </div>
+    }
   </header>
 
   <div class="px-5 py-4">
     <ng-content />
   </div>
 </article>
+
+<ng-template #heading>
+  <span class="block break-words font-display text-2xl leading-tight">{{ title() }}</span>
+  @if (subtitle()) {
+    <span class="block text-sm text-space/75">{{ subtitle() }}</span>
+  }
+</ng-template>

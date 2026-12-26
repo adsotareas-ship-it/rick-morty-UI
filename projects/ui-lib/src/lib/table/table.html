@@ -1,46 +1,52 @@
-<div class="overflow-x-auto rounded-xl border border-slate-700 bg-slate-800">
-  <table class="w-full text-left text-sm text-slate-100" [attr.aria-busy]="loading()">
-    <thead class="bg-slate-900/60 text-xs uppercase tracking-wide text-lime-300">
+<div class="overflow-x-auto rounded-2xl bg-coat text-space">
+  <table class="block w-full text-left text-sm sm:table" [attr.aria-busy]="loading()">
+    <thead class="hidden bg-rick sm:table-header-group">
       <tr>
         @for (column of columns(); track column.key) {
-          <th scope="col" class="px-4 py-3">{{ column.header }}</th>
+          <th scope="col" class="px-4 py-3 font-medium">{{ column.header }}</th>
         }
-        <th scope="col" class="px-4 py-3 text-right">Acciones</th>
+        <th scope="col" class="px-4 py-3 text-right font-medium">Acciones</th>
       </tr>
     </thead>
 
-    <tbody class="divide-y divide-slate-700">
+    <tbody class="block divide-y-2 divide-coat-dark sm:table-row-group">
       @if (loading()) {
         @for (item of skeletonRows; track item) {
-          <tr class="skeleton-row">
+          <tr class="skeleton-row block px-4 py-3 sm:table-row sm:p-0">
             @for (column of columns(); track column.key) {
-              <td class="px-4 py-4">
-                <div class="h-4 w-3/4 animate-pulse rounded bg-slate-700 motion-reduce:animate-none">
+              <td class="block py-2 sm:table-cell sm:px-4 sm:py-4">
+                <div class="h-4 w-3/4 animate-pulse rounded bg-coat-dark motion-reduce:animate-none">
                   <span class="sr-only">Cargando</span>
                 </div>
               </td>
             }
-            <td class="px-4 py-4">
-              <div class="ml-auto h-4 w-24 animate-pulse rounded bg-slate-700 motion-reduce:animate-none"></div>
+            <td class="block py-2 sm:table-cell sm:px-4 sm:py-4">
+              <div class="h-4 w-24 animate-pulse rounded bg-coat-dark motion-reduce:animate-none sm:ml-auto"></div>
             </td>
           </tr>
         }
       } @else if (errorMessage()) {
-        <tr>
-          <td [attr.colspan]="columns().length + 1" class="px-4 py-10 text-center">
-            <div role="alert" class="text-red-400">
-              <p class="text-3xl" aria-hidden="true">⚠</p>
-              <p class="mt-2 font-semibold">{{ errorMessage() }}</p>
+        <tr class="block sm:table-row">
+          <td [attr.colspan]="columns().length + 1" class="block px-4 py-12 text-center sm:table-cell">
+            <p role="alert" class="mx-auto max-w-prose text-base font-medium text-alarm">{{ errorMessage() }}</p>
+            <div class="mt-4">
+              <ng-content select="[tableError]" />
             </div>
           </td>
         </tr>
       } @else {
         @for (row of rows(); track row) {
-          <tr class="transition-colors hover:bg-white/5">
+          <tr class="block px-4 py-3 transition-colors hover:bg-rick-light/50 motion-safe:animate-appear sm:table-row sm:p-0">
             @for (column of columns(); track column.key) {
-              <td class="px-4 py-3">{{ cellText(row, column.key) }}</td>
+              <!-- En móvil no hay encabezados: el nombre de la columna sale de data-label. -->
+              <td
+                class="flex justify-between gap-4 py-1 text-right before:text-left before:font-medium before:content-[attr(data-label)] sm:table-cell sm:px-4 sm:py-3 sm:text-left sm:before:content-none"
+                [attr.data-label]="column.header"
+              >
+                {{ cellText(row, column.key) }}
+              </td>
             }
-            <td class="px-4 py-3">
+            <td class="block pb-1 pt-3 sm:table-cell sm:px-4 sm:py-3">
               <div class="flex justify-end gap-2 whitespace-nowrap">
                 <ui-button label="Ver detalle" variant="secondary" size="sm" (clicked)="trigger('view', row)" />
                 <ui-button label="Eliminar" variant="danger" size="sm" (clicked)="trigger('delete', row)" />
@@ -48,13 +54,10 @@
             </td>
           </tr>
         } @empty {
-          <tr>
-            <td [attr.colspan]="columns().length + 1" class="px-4 py-10 text-center text-slate-400">
-              <div
-                class="mx-auto h-12 w-12 rounded-full border-4 border-dashed border-lime-400/60"
-                aria-hidden="true"
-              ></div>
-              <p class="mt-3">{{ emptyMessage() }}</p>
+          <tr class="block sm:table-row">
+            <td [attr.colspan]="columns().length + 1" class="block px-4 py-12 text-center sm:table-cell">
+              <ng-content select="[tableEmpty]" />
+              <p class="mx-auto mt-4 max-w-prose text-base">{{ emptyMessage() }}</p>
             </td>
           </tr>
         }

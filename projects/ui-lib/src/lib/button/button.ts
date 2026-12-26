@@ -7,20 +7,20 @@ export type ButtonVariant = 'primary' | 'secondary' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const BASE_CLASSES =
-  'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors ' +
-  'focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ' +
-  'focus-visible:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex items-center justify-center gap-2 rounded-full border-2 font-medium ' +
+  'transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-morty ' +
+  'focus-visible:ring-offset-2 focus-visible:ring-offset-space ' +
+  'disabled:cursor-not-allowed disabled:opacity-50';
 
 // Las clases se escriben completas para que Tailwind pueda encontrarlas.
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'bg-lime-400 text-slate-900 enabled:hover:bg-lime-300 focus-visible:ring-lime-300',
-  secondary:
-    'border border-cyan-400 text-cyan-300 enabled:hover:bg-cyan-400/10 focus-visible:ring-cyan-300',
-  danger: 'bg-red-600 text-white enabled:hover:bg-red-500 focus-visible:ring-red-400',
+  primary: 'border-portal bg-portal text-space enabled:hover:border-portal-light enabled:hover:bg-portal-light',
+  secondary: 'border-rick bg-rick text-space enabled:hover:border-rick-light enabled:hover:bg-rick-light',
+  danger: 'border-alarm bg-coat text-alarm enabled:hover:bg-alarm enabled:hover:text-white',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'px-3 py-1.5 text-sm',
+  sm: 'px-3 py-1 text-sm',
   md: 'px-4 py-2 text-base',
   lg: 'px-6 py-3 text-lg',
 };
