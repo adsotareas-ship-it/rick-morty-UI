@@ -50,6 +50,7 @@ projects/
         ├── models/resources.ts  interfaces Character, Episode y Location
         ├── modal/               ventana con ui-card
         ├── resource-detail/     campos de cada tipo de registro
+        ├── offline-switch/      botón que simula la falta de internet
         ├── intro/               entrada en 3D al abrir la página
         ├── aliens/              extraterrestres del encabezado, que siguen el mouse
         ├── galaxy/              fondo de estrellas y ovnis que sigue al mouse
@@ -181,6 +182,7 @@ El preset define los colores y los nombres de las fuentes, pero no las descarga.
 - **El filtro de status solo se activa en Characters.** La API ignora ese parámetro en episodios y lugares, así que en ellos el select se deshabilita y lo explica.
 - **«Quitar filtro» es un botón aparte**, porque el placeholder de `ui-select` no se puede volver a elegir.
 - **Un 404 se muestra como lista vacía.** Es lo que responde la API cuando no hay coincidencias. Los demás fallos muestran un error con botón para reintentar.
+- **«Simular sin internet» permite ver el estado de error** sin desconectar el equipo. Un interceptor hace fallar las peticiones mientras está activo, así que el error recorre el mismo camino que uno real. Después se pulsa «Volver a conectar» y «Reintentar».
 - **La tabla muestra la primera página**, 20 registros. No hay paginación.
 - **Eliminar pide confirmación y solo afecta a la lista.** La API es de solo lectura: el registro vuelve al recargar la página.
 - **La ventana usa `<dialog>` nativo**, que ya resuelve la tecla Escape, el foco y el bloqueo del fondo.

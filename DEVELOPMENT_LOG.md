@@ -227,6 +227,7 @@ Resumen de lo solicitado:
 - **La página abre con un planeta en 3D (`app-intro`)**: unos puntos de luz lo forman, gira con el mouse y estalla con un clic, con una tecla o solo a los 4,8 segundos. Los datos se piden mientras tanto.
 - **No se instaló una librería 3D para un solo planeta.** Los puntos están en `intro/planet.ts` y se dibujan en un `canvas`. La superficie está en `intro/planet-surface.ts` y la pinta la tarjeta gráfica con WebGL. Sin WebGL se ven solo los puntos.
 - **El planeta se calcula con fórmulas y no con fotos**, para no agregar peso a la página.
+- **Un botón simula la falta de internet (`app-offline-switch`)**, para mostrar el estado de error y la recuperación. Se pidió para grabar el video y se dejó en la demo. Usa un interceptor de `HttpClient`: `ResourceStore` no cambió ni sabe que existe.
 - **Todo respeta la preferencia de reducir movimiento.**
 
 ### Retos y soluciones
@@ -240,6 +241,7 @@ Resumen de lo solicitado:
 | Dibujar los extraterrestres en vivo con la tarjeta gráfica tardaba más de 20 segundos en prepararse y congelaba la página | Se dibujaron una sola vez, aparte, y los cuadros se guardaron en una imagen de unos 450 KB |
 | Los ovnis y los meteoritos se movían todos al mismo tiempo: la clase de la animación anulaba la de la espera | La espera se pone como estilo de cada elemento (`[style.animation-delay.s]`) |
 | Las luces de los cinco ovnis cambiaban a la vez | El dibujo hereda la espera de su nave (`animation-delay: inherit`) |
+| Un botón fijo en la esquina podía tapar los botones de la tabla en pantallas medianas y en el celular | Solo es fijo desde 1400 px, donde hay espacio al lado; en las demás va debajo de la tabla |
 
 ### Uso de IA (Claude Code)
 
@@ -258,8 +260,9 @@ Resumen de lo solicitado:
 9. Rediseño del portal del encabezado, en verde y cercano a la versión anterior.
 10. Reemplazo del planeta esmeralda del encabezado por personajes extraterrestres realistas.
 11. Mejora del diseño y del realismo de los ovnis.
+12. Botón para simular la falta de internet y mostrar el estado de error.
 
-**Qué hizo la IA:** escribió la galaxia y su prueba, hizo el planeta de la entrada, dibujó los ovnis, los meteoritos y los extraterrestres, y lo comprobó en escritorio y móvil.
+**Qué hizo la IA:** escribió la galaxia y su prueba, hizo el planeta de la entrada, dibujó los ovnis, los meteoritos y los extraterrestres, escribió el botón que simula la falta de internet con su prueba, y lo comprobó en escritorio y móvil.
 
 **Qué se aceptó y por qué:** el fondo de galaxia, porque quería que la página tuviera algo interactivo, la entrada en 3D, los ovnis y los meteoritos.
 
