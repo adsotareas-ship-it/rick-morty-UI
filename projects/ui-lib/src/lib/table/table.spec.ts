@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Table, TableAction, TableColumn } from './table';
 
@@ -22,6 +22,7 @@ interface Fruit {
       <button tableError type="button">Reintentar</button>
     </ui-table>
   `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class Host {
   readonly columns: TableColumn<Fruit>[] = [

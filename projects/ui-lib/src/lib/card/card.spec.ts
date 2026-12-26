@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Card } from './card';
 
@@ -14,6 +14,7 @@ import { Card } from './card';
       <p>Contenido proyectado</p>
     </ui-card>
   `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class Host {
   readonly subtitle = signal<string | null>(null);

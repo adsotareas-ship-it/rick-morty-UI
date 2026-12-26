@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Select, SelectOption } from './select';
 
@@ -13,6 +13,7 @@ import { Select, SelectOption } from './select';
       (selectionChange)="lastSelection = $event"
     />
   `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class Host {
   readonly options: SelectOption[] = [
