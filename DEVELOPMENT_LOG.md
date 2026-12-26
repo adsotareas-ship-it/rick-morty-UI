@@ -1,4 +1,14 @@
-# Bitácora de desarrollo
+# Bitácora de desarrollo Samuel Rodriguez
+
+## Retos principales
+
+Los tres más importantes. Cada fase tiene su propia tabla con todos los retos y soluciones.
+
+| Reto | Solución | Dónde |
+|---|---|---|
+| La prueba pide filtrar por status, pero en la API solo los personajes lo tienen | Se bloquea el filtro en episodios y lugares, y la pantalla lo explica | Fase 4 |
+| Al cambiar de recurso muy rápido, una respuesta anterior podía reemplazar a la nueva | `httpResource` cancela la petición anterior, y hay una prueba que lo cubre | Fase 4 |
+| Dibujar los extraterrestres en vivo congelaba la página más de 20 segundos | Los cuadros se dibujaron una sola vez y se guardaron en una imagen | Ajuste final |
 
 ## Fase 1: configuración del workspace (2026-12-22)
 
@@ -17,12 +27,13 @@
 | El `tsconfig.json` generado no traía `strict` | Se agregó `strict` y `strictTemplates` |
 | La demo depende de la librería ya compilada | Script `postinstall` con `ng build ui-lib` |
 
-### Uso de IA (Claude Code)
 
 **Prompts utilizados**
 
-1. "ok analiza este archivo y necesito que sea mi profesor y me ayudes a desarollar esto y me expliques paso a paso cada proceso de cada desarrollo ya que este framework no lo conozco mucho y ya que despues de esto tengo una entrevista sobre lo que he desarollado" (adjuntando el PDF de la prueba)
-2. "Empezar Fase 1"
+Resumen de lo solicitado:
+
+1. Analizar los requisitos de la prueba (PDF adjunto) y desarrollar la solución explicando paso a paso cada proceso, para poder sustentar técnicamente el código.
+2. Iniciar la fase 1: configuración del workspace.
 
 **Qué hizo la IA:** ejecutó los comandos de la CLI, ajustó `tsconfig.json`, configuró Tailwind, creó los scripts de npm y una prueba de conexión entre la demo y la librería. Compiló, ejecutó la prueba unitaria y revisó la página en el navegador.
 
@@ -54,7 +65,9 @@
 
 **Prompts utilizados**
 
-1. "Empezar Fase 2"
+Resumen de lo solicitado:
+
+1. Iniciar la fase 2: `ui-button` y `ui-card`.
 
 Además pedí a la IA una guía de estudio personal en Word, que no se incluye en el repositorio.
 
@@ -81,13 +94,14 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 
 | Reto | Solución |
 |---|---|
-| En móvil las acciones de la tabla quedan fuera de la vista | La tabla se desplaza en horizontal; queda pendiente revisar el diseño |
+| En móvil las acciones de la tabla quedan fuera de la vista | La tabla se desplaza en horizontal; resuelto en la fase 5, con cada fila como una ficha |
 
-### Uso de IA (Claude Code)
 
 **Prompts utilizados**
 
-1. "Empezar Fase 3"
+Resumen de lo solicitado:
+
+1. Iniciar la fase 3: `ui-select` y `ui-table`.
 
 **Qué hizo la IA:** escribió `ui-select`, `ui-table`, sus pruebas y la muestra en la demo; ejecutó las pruebas y revisó el resultado en el navegador, en escritorio y móvil.
 
@@ -119,7 +133,9 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 
 **Prompts utilizados**
 
-1. "Empezar Fase 4"
+Resumen de lo solicitado:
+
+1. Iniciar la fase 4: estado y API.
 
 **Qué hizo la IA:** consultó la API, escribió las interfaces, el servicio, la pantalla y sus pruebas, y comprobó el flujo en el navegador con la API real y simulando un fallo de red.
 
@@ -154,7 +170,9 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 
 **Prompts utilizados**
 
-1. "Empezar Fase 5"
+Resumen de lo solicitado:
+
+1. Iniciar la fase 5: detalle, eliminar y diseño.
 
 **Qué hizo la IA:** propuso la paleta y las fuentes, dibujó el portal, escribió la ventana, el detalle, la confirmación y las pruebas, y comprobó el flujo en escritorio y móvil.
 
@@ -182,7 +200,9 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 
 **Prompts utilizados**
 
-1. "Empezar Fase 6"
+Resumen de lo solicitado:
+
+1. Iniciar la fase 6: documentación y entrega.
 
 **Qué hizo la IA:** revisó el proyecto contra el enunciado, movió el tema a la librería, escribió el README y comprobó la instalación en una copia limpia. También preparó un guion para el video, que no se incluye en el repositorio.
 
@@ -225,21 +245,19 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 
 **Prompts utilizados**
 
-Con la ortografía corregida:
+Resumen de lo solicitado:
 
-1. "Impleméntale algo así como de galaxia, algo interactivo"
-2. "¿Esto se puede mejorar?", con una captura del portal
-3. "Quisiera que al inicio hiciera como si se estuviera abriendo un portal"
-4. "Me gustaría que el fondo tuviera algunos ovnis"
-5. "Implementa dos ovnis más"
-6. "Una animación de que a veces aparezcan como meteoritos cayendo"
-7. "Una animación de carga en 3D, llamativa e interactiva, con el abuelo y el nieto"
-8. "Reemplaza al abuelo y el nieto por otra cosa llamativa e interactiva"
-9. "Me gusta, pero quisiera que se viera más realista"
-10. "¿Eso es lo más realista que lo puedes hacer?" y "Hazlo", para agregar relieve y nubes con sombra
-11. "Quiero que hagas uno parecido al que estaba antes y de color verde", para reemplazar el portal del encabezado
-12. "Quiero reemplazar esto por personajes aliens, algo extraterrestre, lo más realista que se pueda", con una captura del planeta esmeralda
-13. "Mejórale el diseño y el realismo a los ovnis", con una captura de los ovnis
+1. Fondo de galaxia interactivo para la demo.
+2. Mejora visual del portal del encabezado.
+3. Animación de entrada al cargar la página, como un portal que se abre.
+4. Ovnis animados en el fondo y, en una segunda iteración, dos más.
+5. Animación de meteoritos que caen de forma ocasional.
+6. Pantalla de carga interactiva en 3D con los personajes principales de la serie.
+7. Reemplazo de esos personajes por otro elemento interactivo.
+8. Mayor realismo en el planeta de la entrada, en dos iteraciones: la segunda agregó relieve y nubes con sombra.
+9. Rediseño del portal del encabezado, en verde y cercano a la versión anterior.
+10. Reemplazo del planeta esmeralda del encabezado por personajes extraterrestres realistas.
+11. Mejora del diseño y del realismo de los ovnis.
 
 **Qué hizo la IA:** escribió la galaxia y su prueba, hizo el planeta de la entrada, dibujó los ovnis, los meteoritos y los extraterrestres, y lo comprobó en escritorio y móvil.
 
