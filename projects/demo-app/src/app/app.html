@@ -1,4 +1,6 @@
-<main class="relative mx-auto min-h-screen max-w-5xl overflow-hidden px-4 pb-12 pt-8 sm:px-8 sm:pt-14">
+<main
+  class="relative mx-auto min-h-screen max-w-5xl overflow-hidden px-4 pb-12 pt-8 sm:px-8 sm:pt-14"
+>
   <!-- Gira mientras hay una petición. -->
   <app-portal
     class="pointer-events-none absolute -right-16 -top-10 w-56 sm:right-0 sm:top-0 sm:w-80"
@@ -73,7 +75,12 @@
       (closed)="activeAction.set(null)"
     >
       <p>Se quitará de la lista. Como la API es de solo lectura, volverá al recargar la página.</p>
-      <ui-button modalAction label="Eliminar" variant="danger" (clicked)="confirmDelete(event.row)" />
+      <ui-button
+        modalAction
+        label="Eliminar"
+        variant="danger"
+        (clicked)="confirmDelete(event.row)"
+      />
     </app-modal>
   }
 }

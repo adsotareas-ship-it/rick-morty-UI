@@ -32,7 +32,9 @@
     <dt>Episodios</dt>
     <dd>{{ summarize(item.episode) }}</dd>
     <dt>Imagen</dt>
-    <dd><a class="underline" [href]="item.image">{{ item.image }}</a></dd>
+    <dd>
+      <a class="underline" [href]="item.image">{{ item.image }}</a>
+    </dd>
   } @else if (episode(); as item) {
     <dt>Código</dt>
     <dd>{{ item.episode }}</dd>
@@ -52,5 +54,7 @@
   <dt>Creado</dt>
   <dd>{{ item().created | date: 'dd/MM/yyyy' }}</dd>
   <dt>URL</dt>
-  <dd><a class="underline" [href]="item().url">{{ item().url }}</a></dd>
+  <dd>
+    <a class="underline" [href]="item().url">{{ item().url }}</a>
+  </dd>
 </dl>

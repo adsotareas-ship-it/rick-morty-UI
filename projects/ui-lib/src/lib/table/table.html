@@ -15,20 +15,29 @@
           <tr class="skeleton-row block px-4 py-3 sm:table-row sm:p-0">
             @for (column of columns(); track column.key) {
               <td class="block py-2 sm:table-cell sm:px-4 sm:py-4">
-                <div class="h-4 w-3/4 animate-pulse rounded bg-coat-dark motion-reduce:animate-none">
+                <div
+                  class="h-4 w-3/4 animate-pulse rounded bg-coat-dark motion-reduce:animate-none"
+                >
                   <span class="sr-only">Cargando</span>
                 </div>
               </td>
             }
             <td class="block py-2 sm:table-cell sm:px-4 sm:py-4">
-              <div class="h-4 w-24 animate-pulse rounded bg-coat-dark motion-reduce:animate-none sm:ml-auto"></div>
+              <div
+                class="h-4 w-24 animate-pulse rounded bg-coat-dark motion-reduce:animate-none sm:ml-auto"
+              ></div>
             </td>
           </tr>
         }
       } @else if (errorMessage()) {
         <tr class="block sm:table-row">
-          <td [attr.colspan]="columns().length + 1" class="block px-4 py-12 text-center sm:table-cell">
-            <p role="alert" class="mx-auto max-w-prose text-base font-medium text-alarm">{{ errorMessage() }}</p>
+          <td
+            [attr.colspan]="columns().length + 1"
+            class="block px-4 py-12 text-center sm:table-cell"
+          >
+            <p role="alert" class="mx-auto max-w-prose text-base font-medium text-alarm">
+              {{ errorMessage() }}
+            </p>
             <div class="mt-4">
               <ng-content select="[tableError]" />
             </div>
@@ -36,7 +45,9 @@
         </tr>
       } @else {
         @for (row of rows(); track row) {
-          <tr class="block px-4 py-3 transition-colors hover:bg-rick-light/50 motion-safe:animate-appear sm:table-row sm:p-0">
+          <tr
+            class="block px-4 py-3 transition-colors hover:bg-rick-light/50 motion-safe:animate-appear sm:table-row sm:p-0"
+          >
             @for (column of columns(); track column.key) {
               <!-- En móvil no hay encabezados: el nombre de la columna sale de data-label. -->
               <td
@@ -48,14 +59,27 @@
             }
             <td class="block pb-1 pt-3 sm:table-cell sm:px-4 sm:py-3">
               <div class="flex justify-end gap-2 whitespace-nowrap">
-                <ui-button label="Ver detalle" variant="secondary" size="sm" (clicked)="trigger('view', row)" />
-                <ui-button label="Eliminar" variant="danger" size="sm" (clicked)="trigger('delete', row)" />
+                <ui-button
+                  label="Ver detalle"
+                  variant="secondary"
+                  size="sm"
+                  (clicked)="trigger('view', row)"
+                />
+                <ui-button
+                  label="Eliminar"
+                  variant="danger"
+                  size="sm"
+                  (clicked)="trigger('delete', row)"
+                />
               </div>
             </td>
           </tr>
         } @empty {
           <tr class="block sm:table-row">
-            <td [attr.colspan]="columns().length + 1" class="block px-4 py-12 text-center sm:table-cell">
+            <td
+              [attr.colspan]="columns().length + 1"
+              class="block px-4 py-12 text-center sm:table-cell"
+            >
               <ng-content select="[tableEmpty]" />
               <p class="mx-auto mt-4 max-w-prose text-base">{{ emptyMessage() }}</p>
             </td>

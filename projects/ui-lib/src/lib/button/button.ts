@@ -14,8 +14,10 @@ const BASE_CLASSES =
 
 // Las clases se escriben completas para que Tailwind pueda encontrarlas.
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'border-portal bg-portal text-space enabled:hover:border-portal-light enabled:hover:bg-portal-light',
-  secondary: 'border-rick bg-rick text-space enabled:hover:border-rick-light enabled:hover:bg-rick-light',
+  primary:
+    'border-portal bg-portal text-space enabled:hover:border-portal-light enabled:hover:bg-portal-light',
+  secondary:
+    'border-rick bg-rick text-space enabled:hover:border-rick-light enabled:hover:bg-rick-light',
   danger: 'border-alarm bg-coat text-alarm enabled:hover:bg-alarm enabled:hover:text-white',
 };
 

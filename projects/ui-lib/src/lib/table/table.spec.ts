@@ -39,7 +39,8 @@ describe('Table', () => {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
-    const cells = () => [...element.querySelectorAll('tbody td')].map((td) => td.textContent?.trim());
+    const cells = () =>
+      [...element.querySelectorAll('tbody td')].map((td) => td.textContent?.trim());
     return { fixture, host: fixture.componentInstance, element, cells };
   }
 

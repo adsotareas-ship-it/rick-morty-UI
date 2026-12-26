@@ -67,7 +67,10 @@ describe('ResourceStore', () => {
   });
 
   it('quita un registro y lo recuerda al volver al recurso', async () => {
-    const results = [{ id: 1, url: `${API}/character/1` }, { id: 2, url: `${API}/character/2` }];
+    const results = [
+      { id: 1, url: `${API}/character/1` },
+      { id: 2, url: `${API}/character/2` },
+    ];
     http.expectOne(`${API}/character`).flush({ ...RESPONSE, results });
     await settle();
 
