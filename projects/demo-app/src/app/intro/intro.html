@@ -1,0 +1,8 @@
+<!-- El planeta sólido y, encima, los puntos que lo forman y en los que estalla. -->
+<canvas #surface class="absolute inset-0 h-full w-full"></canvas>
+<canvas #sparks class="absolute inset-0 h-full w-full"></canvas>
+
+<div class="relative text-center transition-opacity duration-300" [class.opacity-0]="bursting()">
+  <p class="font-display text-4xl text-morty sm:text-5xl">Rumbo a la galaxia…</p>
+  <p class="mt-1 text-rick">Muévelo y toca para entrar</p>
+</div>
