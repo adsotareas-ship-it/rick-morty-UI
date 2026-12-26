@@ -126,3 +126,38 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 **Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
 
 **Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
+
+## Fase 5: detalle, eliminar y diseño (2026-12-25)
+
+### Decisiones
+
+- **`<dialog>` nativo para las ventanas**: resuelve Escape, el foco y el bloqueo del fondo sin código propio.
+- **Un solo componente `Modal`** para el detalle y la confirmación, con `ui-card` dentro y dos huecos de contenido.
+- **El tipo de registro se distingue con `in`** (`species`, `air_date`, `dimension`), sin `any` ni campos añadidos.
+- **Eliminar es local**: la API es de solo lectura. El servicio recuerda lo eliminado hasta recargar la página, y la ventana lo avisa.
+- **`ui-card` tiene `interactive`** (por defecto `true`): dentro de la ventana el encabezado no hace nada, así que no debe ser un botón.
+- **`ui-table` admite contenido propio** para la lista vacía y el error, así la librería no conoce el tema de la demo.
+- **Colores con nombre en `tailwind.config.js`**: índigo de fondo, verde portal, celeste de Rick, amarillo de Morty y blanco de bata.
+- **Fuentes instaladas con npm** (Londrina Solid y Rubik, licencia OFL): no dependen de un servicio externo.
+- **El portal gira solo durante una petición**: la animación informa. Se respeta la preferencia de reducir movimiento.
+
+### Retos y soluciones
+
+| Reto | Solución |
+|---|---|
+| En móvil había que desplazar la tabla de lado para ver los botones | Cada fila se muestra como una ficha por debajo de 640 px |
+| La página saltaba de lado al aparecer y desaparecer la barra de desplazamiento | `scrollbar-gutter: stable` |
+| El navegador simulado de las pruebas no implementa `showModal` | Las pruebas de pantalla lo sustituyen; el comportamiento real se comprobó en el navegador |
+| Con la ventana abierta, la recarga en caliente la dejaba sin abrir | Solo ocurre al editar código con el servidor encendido; se recarga la página |
+
+### Uso de IA (Claude Code)
+
+**Prompts utilizados**
+
+1. "Empezar Fase 5"
+
+**Qué hizo la IA:** propuso la paleta y las fuentes, dibujó el portal, escribió la ventana, el detalle, la confirmación y las pruebas, y comprobó el flujo en escritorio y móvil.
+
+**Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
+
+**Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
