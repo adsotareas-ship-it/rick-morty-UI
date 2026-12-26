@@ -1,59 +1,184 @@
-# RickMortyUi
+# Rick and Morty Explorer
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Workspace de Angular con dos proyectos:
 
-## Development server
+- **`ui-lib`**: librería propia con cuatro componentes (`ui-button`, `ui-card`, `ui-select` y `ui-table`).
+- **`demo-app`**: aplicación que usa la librería para explorar los personajes, episodios y lugares de la [Rick and Morty API](https://rickandmortyapi.com/documentation).
 
-To start a local development server, run:
+![Pantalla principal con la tabla de personajes](docs/escritorio.png)
 
-```bash
-ng serve
-```
+<img src="docs/movil.png" alt="La misma pantalla en un celular, con cada fila como una ficha" width="260" />
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Instalar y ejecutar
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Necesitas Node.js 22.22.3 o superior de la rama 22, 24.15 o superior de la rama 24, o 26 en adelante.
 
 ```bash
-ng generate component component-name
+npm install
+npx ng serve demo-app
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Abre `http://localhost:4200`. `npm install` también compila la librería, porque la demo la importa ya compilada desde `dist/ui-lib`.
 
-```bash
-ng generate --help
+| Comando | Qué hace |
+|---|---|
+| `npm start` | Inicia la demo, igual que `ng serve demo-app` |
+| `npm run build` | Compila la librería y después la demo |
+| `npm run build:lib` | Compila solo la librería |
+| `npx ng test ui-lib --watch=false` | Ejecuta las pruebas de la librería (Vitest) |
+| `npx ng test demo-app --watch=false` | Ejecuta las pruebas de la demo (Vitest) |
+
+Si cambias código de `ui-lib`, ejecuta `npm run build:lib` para que la demo lo reciba.
+
+## Arquitectura
+
+```text
+projects/
+├── ui-lib/
+│   ├── tailwind-preset.cjs      colores y fuentes de la librería
+│   └── src/
+│       ├── public-api.ts        lo único que se puede importar desde fuera
+│       └── lib/                 button, card, select y table
+└── demo-app/
+    └── src/app/
+        ├── app.ts / app.html    pantalla: une el servicio con los componentes
+        ├── resource-store.ts    estado con signals y peticiones a la API
+        ├── models/resources.ts  interfaces Character, Episode y Location
+        ├── modal/               ventana con ui-card
+        ├── resource-detail/     campos de cada tipo de registro
+        └── portal/              ilustración animada
 ```
 
-## Building
+Los datos van en una sola dirección:
 
-To build the project run:
+1. El usuario elige un recurso o un filtro en `ui-select`.
+2. `App` llama a un método de `ResourceStore`.
+3. El servicio cambia un signal, `httpResource` pide los datos y cancela la petición anterior.
+4. `ui-table` muestra carga, error, lista vacía o registros, según los signals del servicio.
 
-```bash
-ng build
+Los componentes no hacen peticiones HTTP, y la librería no sabe nada de Rick and Morty.
+
+## API de los componentes
+
+Todos se importan desde `ui-lib`, son standalone y usan `OnPush`.
+
+```ts
+import { Button, Card, Select, Table } from 'ui-lib';
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### `<ui-button>`
 
-## Running unit tests
+| Tipo | Nombre | Tipo TS | Por defecto | Descripción |
+|---|---|---|---|---|
+| input | `label` | `string` | obligatorio | Texto visible |
+| input | `variant` | `'primary' \| 'secondary' \| 'danger'` | `'primary'` | Estilo visual |
+| input | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Tamaño |
+| input | `disabled` | `boolean` | `false` | Bloquea la interacción |
+| input | `loading` | `boolean` | `false` | Muestra un spinner y bloquea el click |
+| output | `clicked` | `void` | | Se emite al hacer click, salvo si está deshabilitado o cargando |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+```html
+<ui-button label="Guardar" variant="primary" [loading]="saving()" (clicked)="save()" />
 ```
 
-## Running end-to-end tests
+### `<ui-card>`
 
-For end-to-end (e2e) testing, run:
+| Tipo | Nombre | Tipo TS | Por defecto | Descripción |
+|---|---|---|---|---|
+| input | `title` | `string` | obligatorio | Título del encabezado |
+| input | `subtitle` | `string \| null` | `null` | Texto bajo el título |
+| input | `elevation` | `'flat' \| 'raised' \| 'outlined'` | `'raised'` | Estilo del contenedor |
+| input | `interactive` | `boolean` | `true` | Con `false`, el encabezado es solo texto y no emite |
+| output | `headerClicked` | `void` | | Se emite al hacer click en el encabezado |
+| ng-content | | | | Contenido del cuerpo |
 
-```bash
-ng e2e
+```html
+<ui-card title="Rick Sanchez" subtitle="Human" elevation="outlined" (headerClicked)="toggle()">
+  <p>Cualquier contenido.</p>
+</ui-card>
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### `<ui-select>`
 
-## Additional Resources
+| Tipo | Nombre | Tipo TS | Por defecto | Descripción |
+|---|---|---|---|---|
+| input | `options` | `readonly SelectOption[]` | obligatorio | Opciones `{ label, value }` |
+| input | `label` | `string` | obligatorio | Etiqueta visible |
+| input | `placeholder` | `string` | `'Selecciona una opción'` | Texto sin selección |
+| input | `loading` | `boolean` | `false` | Muestra un spinner y bloquea el select |
+| input | `disabled` | `boolean` | `false` | Bloquea la interacción |
+| model | `value` | `string \| null` | `null` | Valor seleccionado; admite `[(value)]` |
+| output | `selectionChange` | `SelectOption` | | Opción completa, solo cuando elige el usuario |
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```html
+<ui-select
+  label="Status"
+  placeholder="Todos"
+  [options]="statusOptions"
+  [(value)]="status"
+  (selectionChange)="onSelect($event)"
+/>
+```
+
+El placeholder no se puede volver a elegir. Para quitar la selección, asigna `null` a `value`.
+
+### `<ui-table>`
+
+| Tipo | Nombre | Tipo TS | Por defecto | Descripción |
+|---|---|---|---|---|
+| input | `columns` | `readonly TableColumn<T>[]` | obligatorio | Columnas `{ key, header }` |
+| input | `rows` | `readonly T[]` | obligatorio | Datos |
+| input | `loading` | `boolean` | `false` | Muestra filas de esqueleto |
+| input | `emptyMessage` | `string` | `'No hay resultados.'` | Mensaje sin filas |
+| input | `errorMessage` | `string \| null` | `null` | Si tiene texto, reemplaza a los datos |
+| output | `actionTriggered` | `TableAction<T>` | | `{ action: 'view' \| 'delete', row: T }` |
+| ng-content | `tableEmpty` | | | Ilustración para la lista vacía |
+| ng-content | `tableError` | | | Contenido bajo el error, como un botón |
+
+```html
+<ui-table
+  [columns]="columns"
+  [rows]="characters()"
+  [loading]="loading()"
+  [errorMessage]="error()"
+  (actionTriggered)="handleAction($event)"
+>
+  <ui-button tableError label="Reintentar" (clicked)="reload()" />
+</ui-table>
+```
+
+```ts
+readonly columns: TableColumn<Character>[] = [
+  { key: 'name', header: 'Nombre' },
+  { key: 'species', header: 'Especie' }, // una clave que no exista en Character no compila
+];
+```
+
+Las celdas muestran texto y números. Cualquier otro valor aparece como «—».
+
+## Usar la librería en otro proyecto
+
+El paquete no está publicado en npm. Se genera en `dist/ui-lib` con `npm run build:lib`. El proyecto que lo use necesita Tailwind CSS v3 con esta configuración:
+
+```js
+module.exports = {
+  presets: [require('ui-lib/tailwind-preset')],
+  content: ['./src/**/*.{html,ts}', './node_modules/ui-lib/**/*.mjs'],
+};
+```
+
+El preset define los colores y los nombres de las fuentes, pero no las descarga. La demo las carga en `styles.css`; sin ellas se usa la fuente sans-serif del sistema.
+
+## Decisiones de diseño
+
+- **El filtro de status solo se activa en Characters.** La API ignora ese parámetro en episodios y lugares, así que en ellos el select se deshabilita y lo explica.
+- **«Quitar filtro» es un botón aparte**, porque el placeholder de `ui-select` no se puede volver a elegir.
+- **Un 404 se muestra como lista vacía.** Es lo que responde la API cuando no hay coincidencias. Los demás fallos muestran un error con botón para reintentar.
+- **La tabla muestra la primera página**, 20 registros. No hay paginación.
+- **Eliminar pide confirmación y solo afecta a la lista.** La API es de solo lectura: el registro vuelve al recargar la página.
+- **La ventana usa `<dialog>` nativo**, que ya resuelve la tecla Escape, el foco y el bloqueo del fondo.
+- **La tabla es genérica.** Valida las columnas al compilar y solo avisa qué acción se pidió; quien la usa decide qué hacer.
+- **En móvil cada fila es una ficha**, para que los datos y las acciones se vean sin desplazarse de lado.
+- **La paleta sale de la serie**: índigo del espacio, verde portal, celeste del pelo de Rick, amarillo de la camiseta de Morty y blanco de bata. El portal es un dibujo propio y gira solo mientras hay una petición.
+
+El proceso completo, los retos y el uso de IA están en [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
