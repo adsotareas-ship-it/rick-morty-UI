@@ -1,0 +1,56 @@
+@if (character(); as item) {
+  <img
+    class="mb-4 h-40 w-40 rounded-2xl bg-coat-dark object-cover"
+    width="300"
+    height="300"
+    [src]="item.image"
+    [alt]="'Retrato de ' + item.name"
+  />
+}
+
+<dl
+  class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 text-sm [&>dd]:break-words [&>dt]:font-medium"
+>
+  <dt>ID</dt>
+  <dd>{{ item().id }}</dd>
+  <dt>Nombre</dt>
+  <dd>{{ item().name }}</dd>
+
+  @if (character(); as item) {
+    <dt>Status</dt>
+    <dd>{{ item.status }}</dd>
+    <dt>Especie</dt>
+    <dd>{{ item.species }}</dd>
+    <dt>Tipo</dt>
+    <dd>{{ item.type || 'Sin especificar' }}</dd>
+    <dt>Género</dt>
+    <dd>{{ item.gender }}</dd>
+    <dt>Origen</dt>
+    <dd>{{ item.origin.name }}</dd>
+    <dt>Ubicación</dt>
+    <dd>{{ item.location.name }}</dd>
+    <dt>Episodios</dt>
+    <dd>{{ summarize(item.episode) }}</dd>
+    <dt>Imagen</dt>
+    <dd><a class="underline" [href]="item.image">{{ item.image }}</a></dd>
+  } @else if (episode(); as item) {
+    <dt>Código</dt>
+    <dd>{{ item.episode }}</dd>
+    <dt>Emisión</dt>
+    <dd>{{ item.air_date }}</dd>
+    <dt>Personajes</dt>
+    <dd>{{ summarize(item.characters) }}</dd>
+  } @else if (location(); as item) {
+    <dt>Tipo</dt>
+    <dd>{{ item.type || 'Sin especificar' }}</dd>
+    <dt>Dimensión</dt>
+    <dd>{{ item.dimension || 'Sin especificar' }}</dd>
+    <dt>Residentes</dt>
+    <dd>{{ summarize(item.residents) }}</dd>
+  }
+
+  <dt>Creado</dt>
+  <dd>{{ item().created | date: 'dd/MM/yyyy' }}</dd>
+  <dt>URL</dt>
+  <dd><a class="underline" [href]="item().url">{{ item().url }}</a></dd>
+</dl>

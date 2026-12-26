@@ -66,6 +66,26 @@ describe('ResourceStore', () => {
     await settle();
   });
 
+  it('quita un registro y lo recuerda al volver al recurso', async () => {
+    const results = [{ id: 1, url: `${API}/character/1` }, { id: 2, url: `${API}/character/2` }];
+    http.expectOne(`${API}/character`).flush({ ...RESPONSE, results });
+    await settle();
+
+    store.remove(store.rows()[0]);
+    expect(store.rows().map((item) => item.id)).toEqual([2]);
+
+    store.selectResource('episode');
+    TestBed.tick();
+    http.expectOne(`${API}/episode`).flush(RESPONSE);
+    await settle();
+    store.selectResource('character');
+    TestBed.tick();
+    http.expectOne(`${API}/character`).flush({ ...RESPONSE, results });
+    await settle();
+
+    expect(store.rows().map((item) => item.id)).toEqual([2]);
+  });
+
   it('muestra un mensaje si la petición falla', async () => {
     http.expectOne(`${API}/character`).flush(null, { status: 500, statusText: 'Server Error' });
     await settle();

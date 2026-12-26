@@ -9,6 +9,7 @@ const API_URL = 'https://rickandmortyapi.com/api';
 export class ResourceStore {
   private readonly activeResource = signal<ResourceType>('character');
   private readonly statusFilter = signal<string | null>(null);
+  private readonly removedUrls = signal<readonly string[]>([]);
 
   /** Recurso activo. */
   readonly resource = this.activeResource.asReadonly();
@@ -29,10 +30,11 @@ export class ResourceStore {
     return { url: `${API_URL}/${this.resource()}`, params };
   });
 
-  /** Registros del recurso activo. */
-  readonly rows = computed<readonly ResourceItem[]>(() =>
-    this.request.hasValue() ? this.request.value().results : [],
-  );
+  /** Registros del recurso activo, sin los eliminados. */
+  readonly rows = computed<readonly ResourceItem[]>(() => {
+    const items = this.request.hasValue() ? this.request.value().results : [];
+    return items.filter((item) => !this.removedUrls().includes(item.url));
+  });
 
   /** `true` mientras hay una petición en curso. */
   readonly loading = this.request.isLoading;
@@ -57,6 +59,11 @@ export class ResourceStore {
     if (this.supportsStatus()) {
       this.statusFilter.set(status);
     }
+  }
+
+  /** Quita un registro de la lista. La API es de solo lectura: vuelve al recargar la página. */
+  remove(item: ResourceItem): void {
+    this.removedUrls.update((urls) => [...urls, item.url]);
   }
 
   /** Repite la última petición. */

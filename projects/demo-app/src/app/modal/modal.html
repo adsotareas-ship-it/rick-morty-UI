@@ -1,0 +1,17 @@
+<dialog
+  #dialog
+  closedby="any"
+  class="m-auto w-[calc(100%-2rem)] max-w-2xl bg-transparent p-0 font-body focus:outline-none motion-safe:animate-appear backdrop:bg-space/85"
+  [attr.aria-label]="heading()"
+  (close)="closed.emit()"
+>
+  <ui-card [title]="heading()" [interactive]="false">
+    <div class="max-h-[60dvh] overflow-y-auto overscroll-contain">
+      <ng-content />
+    </div>
+    <div class="flex justify-end gap-2 pt-4">
+      <ui-button [label]="closeLabel()" variant="secondary" (clicked)="dialog.close()" />
+      <ng-content select="[modalAction]" />
+    </div>
+  </ui-card>
+</dialog>

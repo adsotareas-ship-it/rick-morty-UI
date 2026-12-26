@@ -1,8 +1,19 @@
-<main class="min-h-screen bg-slate-900 p-4 text-slate-100 sm:p-8">
-  <div class="mx-auto max-w-5xl space-y-6">
-    <h1 class="text-3xl font-bold text-lime-300">Rick and Morty Explorer</h1>
+<main class="relative mx-auto min-h-screen max-w-5xl overflow-hidden px-4 pb-12 pt-8 sm:px-8 sm:pt-14">
+  <!-- Gira mientras hay una petición. -->
+  <app-portal
+    class="pointer-events-none absolute -right-16 -top-10 w-56 sm:right-0 sm:top-0 sm:w-80"
+    [spinning]="store.loading()"
+  />
 
-    <section class="grid items-start gap-4 sm:grid-cols-2" aria-label="Filtros">
+  <div class="relative space-y-6">
+    <header class="pr-32 sm:pr-80">
+      <h1 class="font-display text-5xl leading-none sm:text-7xl">Rick and Morty Explorer</h1>
+      <p class="mt-3 max-w-prose text-rick">
+        Personajes, episodios y lugares de la serie. Elige un recurso y abre el detalle.
+      </p>
+    </header>
+
+    <section class="grid items-start gap-4 sm:max-w-xl sm:grid-cols-2" aria-label="Filtros">
       <ui-select
         label="Recurso"
         [options]="resourceOptions"
@@ -20,7 +31,7 @@
           (selectionChange)="store.setStatus($event.value)"
         />
         @if (!store.supportsStatus()) {
-          <p class="mt-1 text-xs text-slate-400">La API solo permite filtrar personajes.</p>
+          <p class="mt-1 text-sm text-rick">La API solo permite filtrar personajes.</p>
         } @else if (store.status()) {
           <ui-button
             class="mt-2"
@@ -33,23 +44,36 @@
       </div>
     </section>
 
-    @if (store.error()) {
-      <ui-button label="Reintentar" (clicked)="store.reload()" />
-    }
-
-    <ui-table
-      [columns]="columns()"
-      [rows]="store.rows()"
-      [loading]="store.loading()"
-      [errorMessage]="store.error()"
-      emptyMessage="No hay resultados en esta dimensión."
-      (actionTriggered)="lastAction.set($event)"
-    />
-
-    <p class="text-sm text-slate-400" aria-live="polite">
-      @if (lastAction(); as event) {
-        Acción recibida: {{ event.action }} sobre {{ event.row.name }}
-      }
-    </p>
+    <div>
+      <p class="pb-3 text-portal-light empty:pb-0" role="status">{{ notice() }}</p>
+      <ui-table
+        [columns]="columns()"
+        [rows]="store.rows()"
+        [loading]="store.loading()"
+        [errorMessage]="store.error()"
+        emptyMessage="No queda nada en esta dimensión. Cambia el filtro o elige otro recurso."
+        (actionTriggered)="activeAction.set($event)"
+      >
+        <app-portal tableEmpty class="mx-auto w-28 opacity-60 grayscale" />
+        <ui-button tableError label="Reintentar" (clicked)="store.reload()" />
+      </ui-table>
+    </div>
   </div>
 </main>
+
+@if (activeAction(); as event) {
+  @if (event.action === 'view') {
+    <app-modal [heading]="event.row.name" (closed)="activeAction.set(null)">
+      <app-resource-detail [item]="event.row" />
+    </app-modal>
+  } @else {
+    <app-modal
+      closeLabel="Cancelar"
+      [heading]="'¿Eliminar «' + event.row.name + '»?'"
+      (closed)="activeAction.set(null)"
+    >
+      <p>Se quitará de la lista. Como la API es de solo lectura, volverá al recargar la página.</p>
+      <ui-button modalAction label="Eliminar" variant="danger" (clicked)="confirmDelete(event.row)" />
+    </app-modal>
+  }
+}

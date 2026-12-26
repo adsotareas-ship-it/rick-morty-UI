@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Button, Select, SelectOption, Table, TableAction, TableColumn } from 'ui-lib';
+import { Modal } from './modal/modal';
 import { ResourceItem, ResourceType } from './models/resources';
+import { Portal } from './portal/portal';
+import { ResourceDetail } from './resource-detail/resource-detail';
 import { ResourceStore } from './resource-store';
 
 /** Opción del select de recurso, limitada a recursos que existen. */
@@ -40,7 +43,7 @@ const COLUMNS: Record<ResourceType, TableColumn<ResourceItem>[]> = {
 /** Explorador: conecta el servicio de estado con los componentes de la librería. */
 @Component({
   selector: 'app-root',
-  imports: [Button, Select, Table],
+  imports: [Button, Modal, Portal, ResourceDetail, Select, Table],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -51,14 +54,23 @@ export class App {
   protected readonly statusOptions = STATUS_OPTIONS;
   protected readonly columns = computed(() => COLUMNS[this.store.resource()]);
 
-  /** Última acción pedida por la tabla; el detalle y la confirmación llegan en la Fase 5. */
-  protected readonly lastAction = signal<TableAction<ResourceItem> | null>(null);
+  /** Acción en curso; mientras no sea `null` hay una ventana abierta. */
+  protected readonly activeAction = signal<TableAction<ResourceItem> | null>(null);
+
+  /** Aviso tras eliminar un registro. */
+  protected readonly notice = signal('');
 
   protected changeResource(option: SelectOption): void {
     const match = RESOURCE_OPTIONS.find((item) => item.value === option.value);
     if (match) {
-      this.lastAction.set(null);
+      this.notice.set('');
       this.store.selectResource(match.value);
     }
+  }
+
+  protected confirmDelete(item: ResourceItem): void {
+    this.store.remove(item);
+    this.notice.set(`Eliminaste «${item.name}».`);
+    this.activeAction.set(null);
   }
 }
