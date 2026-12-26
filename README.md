@@ -9,6 +9,10 @@ Workspace de Angular con dos proyectos:
 
 <img src="docs/movil.png" alt="La misma pantalla en un celular, con cada fila como una ficha" width="260" />
 
+## Video explicativo
+
+[Ver el video en Google Drive](https://drive.google.com/file/d/1ombV740tfHEQlOteAR9G0k6d4ge9UdZo/view): recorrido por la demo y explicación de las decisiones de la librería.
+
 ## Instalar y ejecutar
 
 Necesitas Node.js 22.22.3 o superior de la rama 22, 24.15 o superior de la rama 24, o 26 en adelante.
