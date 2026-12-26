@@ -161,3 +161,31 @@ Además pedí a la IA una guía de estudio personal en Word, que no se incluye e
 **Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
 
 **Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
+
+## Fase 6: documentación y entrega (2026-12-25)
+
+### Decisiones
+
+- **El tema viaja con la librería** (`tailwind-preset.cjs`): reemplaza la decisión de la Fase 2 de usar la paleta estándar. Sin él, quien instale el paquete vería los componentes sin color.
+- **`tailwindcss` como `peerDependency`**: la librería entrega clases, no CSS, y necesita que el proyecto las genere.
+- **Se quitaron `@angular/forms` y `@angular/router`**: ningún archivo los usaba.
+
+### Retos y soluciones
+
+| Reto | Solución |
+|---|---|
+| Los colores estaban fuera de la librería, que debía ser reutilizable | Preset de Tailwind incluido en el paquete y probado desde un proyecto externo |
+| Los ejemplos del README podían tener errores | Se compilaron los cuatro ejemplos de HTML |
+| Confirmar que el proyecto funciona sin ayuda | Se clonó en otra carpeta y se siguió el README: instalación, pruebas y servidor |
+
+### Uso de IA (Claude Code)
+
+**Prompts utilizados**
+
+1. "Empezar Fase 6"
+
+**Qué hizo la IA:** revisó el proyecto contra el enunciado, movió el tema a la librería, escribió el README y comprobó la instalación en una copia limpia. También preparó un guion para el video, que no se incluye en el repositorio.
+
+**Qué se aceptó y por qué:** _pendiente, escribir con mis palabras._
+
+**Qué se rechazó o modificó:** _pendiente, escribir con mis palabras._
