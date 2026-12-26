@@ -75,6 +75,11 @@
     <app-ufo tableEmpty class="mx-auto w-44" [beam]="true" />
     <ui-button tableError label="Reintentar" (clicked)="store.reload()" />
   </ui-table>
+
+  <!-- Al lado de la tabla si hay espacio; si no, debajo, para no tapar sus botones. -->
+  <app-offline-switch
+    class="mt-6 flex justify-center min-[1400px]:fixed min-[1400px]:bottom-4 min-[1400px]:right-6"
+  />
 </main>
 
 @if (activeAction(); as event) {

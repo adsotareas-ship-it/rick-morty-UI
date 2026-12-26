@@ -5,6 +5,7 @@ import { Galaxy } from './galaxy/galaxy';
 import { Intro } from './intro/intro';
 import { Modal } from './modal/modal';
 import { ResourceItem, ResourceType } from './models/resources';
+import { OfflineSwitch } from './offline-switch/offline-switch';
 import { ResourceDetail } from './resource-detail/resource-detail';
 import { ResourceStore } from './resource-store';
 import { Ufo } from './ufo/ufo';
@@ -46,7 +47,18 @@ const COLUMNS: Record<ResourceType, TableColumn<ResourceItem>[]> = {
 /** Explorador: conecta el servicio de estado con los componentes de la librería. */
 @Component({
   selector: 'app-root',
-  imports: [Aliens, Button, Galaxy, Intro, Modal, ResourceDetail, Select, Table, Ufo],
+  imports: [
+    Aliens,
+    Button,
+    Galaxy,
+    Intro,
+    Modal,
+    OfflineSwitch,
+    ResourceDetail,
+    Select,
+    Table,
+    Ufo,
+  ],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
