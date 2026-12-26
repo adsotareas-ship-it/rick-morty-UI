@@ -22,6 +22,7 @@ module.exports = {
       },
       animation: {
         appear: 'appear 220ms ease-out',
+        portal: 'spin 2.4s linear infinite',
       },
     },
   },
